@@ -1,21 +1,10 @@
 # Forma.3D · Manuel d'utilisation
 
-*Modeleur 3D paramétrique pour l'impression 3D · version 1.2.3*
+*Modeleur 3D paramétrique pour l'impression 3D · version 2.0.3*
 
-## Nouveautés de la version 1.2.3
+## Nouveautés de la version 2.0.3
 
-- Correction : **Sélection des arcs** : un arc se sélectionne désormais en entier, y compris avec Maj + clic pour en ajouter plusieurs ; auparavant, seule la petite portion cliquée de chaque arc apparaissait en bleu.
-- Évolution : **Export STEP** : le menu Fichier exporte aussi le projet (ou la sélection) en STEP, et le clic droit sur un volume propose Export STL, OBJ et STEP ; les maillages et les esquisses n'ont plus ces entrées.
-- Correction : **Décaler la face sur une surface courbe** : le décalage s'applique à toute la surface sélectionnée (toutes ses facettes), et non à la seule facette cliquée.
-- Évolution : **Barres personnalisables partout** : dans les modes Maillage et Esquisse, on peut ajouter une commande depuis son menu, déplacer une icône dans sa barre ou la retirer en la glissant hors de la barre.
-- Évolution : **Clic droit sur un maillage** : nouvelle entrée *Convertir en volume* (maillage fermé).
-- Évolution : **Sélection de maillages mise en évidence** : quand un ou plusieurs maillages sont sélectionnés (arbre ou scène, Ctrl/Maj+clic pour plusieurs), ils restent opaques et bleus tandis que les autres maillages deviennent translucides.
-- Évolution : **Import 3D unifié** : une seule commande *Importer un objet 3D* dans le mode Maillage lit STEP, STL, OBJ et 3MF, et la détection des objets du fichier (pièces reliées entre elles) a été corrigée ; le bouton Objet 3D de l'onglet Modèle est retiré.
-- Évolution : **Mode Maillage** : *Déplacer* utilise directement le manipulateur des volumes (translation et rotation), et *Convertir en volume* a son icône dans la barre.
-- Évolution : **Import 3D analysé** : STEP, OBJ et STL sont importés comme maillages ; un fichier à plusieurs objets donne autant de maillages séparés, nommés « Maillage 1 », « Maillage 2 »…
-- Évolution : **Plans de construction déplacés comme les volumes** : un plan utilise le même manipulateur que les corps (flèches, carrés et anneaux dans la vue, saisie de la distance selon X, Y ou Z) à la place de l'ancien panneau de translation et de rotation et de sa flèche le long de la normale.
-- Évolution : **Texte vectoriel et Marquer sur une face** : à la validation, un texte d'esquisse devient des surfaces 2D fermées (chaque lettre, trous compris), sélectionnables comme n'importe quel dessin et modifiables par double-clic. *Marquer* projette ces lettres (ou tout profil fermé d'une esquisse visible) sur la face plane choisie d'un corps, en relief ou en creux, avec un panneau en périphérie de la vue 3D et un aperçu en direct.
-- Évolution : **Esquisse : texte en direct et réglages réorganisés** : la commande Texte affiche son panneau (police du système écrite dans sa propre police, hauteur en points, gras, italique, souligné, barré) à droite de la zone de dessin, avec le texte et un curseur clignotant dans le dessin (défaut Arial 12 pt Normal). L'arbre du projet s'ouvre en haut à gauche de la zone de dessin, sous les barres d'outils ; les menus Tracés, Retouches et Contraintes s'affichent en entier ; « Autres paramètres » est remplacé par les Préférences (pas de grille) et les Paramètres du projet (paramètres de l'esquisse).
+- Évolution : **Grille d'esquisse** : unités (traits principaux) et dixièmes (traits secondaires) qui suivent le zoom par puissances de 10, comme dans la vue 3D.
 
 ## 1. L'interface
 
@@ -38,10 +27,10 @@
 | Geste | Action |
 | --- | --- |
 | Clic molette + glisser | Déplacer la vue (panoramique), en 3D comme en 2D. |
-| `Maj` + clic molette + glisser | Tourner la vue autour du pivot. |
+| `Maj` + clic molette + glisser | Tourner la vue autour du pivot, sans butée (on peut passer sous la pièce et continuer). |
 | Molette | Zoomer / dézoomer. |
 
-Le **pivot de rotation** est le centre de l'objet sélectionné, sinon le centre de l'ensemble des objets, sinon le centre de la scène. Le sélecteur *Pivot* permet de choisir *Centre global* ou *Objet sélectionné* ; le sélecteur *Vue* choisit la projection *Isométrique* ou *Perspective*. À sa droite, le sélecteur *Affichage* choisit le mode d'affichage : *Normal* (ombré, mode par défaut), *Ombrage* (ombré, lumière ambiante) ou *Filaire* (filaire pur, arêtes réelles). Selon le mode choisi, une case à cocher apparaît à côté pour son option : **Afficher le filaire** en Ombrage, **Afficher les arêtes cachées** en Filaire. Ce sélecteur et le menu du bouton cube règlent le même mode.
+Le **pivot de rotation** est le centre de l'objet sélectionné, sinon le centre de l'ensemble des objets, sinon le centre de la scène. Le sélecteur *Pivot* permet de choisir *Centre global* ou *Objet sélectionné* ; le sélecteur *Vue* choisit la projection *Isométrique* ou *Perspective*. À sa droite, le sélecteur *Affichage* choisit le **mode d'affichage** ; ce sélecteur et le menu du bouton cube proposent les mêmes quatre modes.
 
 ![Cube de navigation](images/fr/viewcube.jpg)
 
@@ -60,7 +49,18 @@ Le **pivot de rotation** est le centre de l'objet sélectionné, sinon le centre
 
 *Sélection, sélection d'arêtes, rotation, grille, mode d'affichage et repère d'origine.*
 
-Le bouton **Mode d'affichage** (cube) ouvre un menu : *Ombré* (mode par défaut) ; *Filaire (silhouettes)* (filaire d'origine : arêtes vives et contours apparents) ; *Ombré, lumière ambiante* : faces éclairées par une lumière ambiante et une lumière qui suit la caméra (aucune face visible ne devient noire), sans ombres portées, avec la case **Afficher le filaire** qui trace par-dessus les arêtes réelles visibles ; *Filaire pur (arêtes)* : seules les arêtes réelles sont tracées (contours des faces et arêtes courbes des corps, arêtes du maillage des objets maillage), avec la case **Afficher les arêtes cachées** qui ajoute en pointillés pâles celles qu'une face masquerait. En filaire pur, faces et arêtes restent sélectionnables comme dans le filaire d'origine. Le mode et les cases sont enregistrés avec le projet.
+Le bouton **Mode d'affichage** (cube) ouvre un menu de quatre modes ; la touche `W` les fait défiler dans cet ordre :
+
+- *Ombré* (mode par défaut) : faces ombrées, sans aucun trait ;
+- *Ombré, arêtes visibles* : les mêmes faces, avec les arêtes visibles en trait fin ;
+- *Filaire, arêtes visibles* : les faces ne sont pas peintes mais masquent toujours les arêtes situées derrière elles ;
+- *Filaire* : toutes les arêtes, avant et arrière, pièces internes comprises, du même trait continu.
+
+Les traits sont les arêtes réelles des corps (arêtes vives, limites des congés avec les faces planes, contours des surfaces courbes, qui suivent la rotation de la vue) et, pour les objets maillage, toutes les arêtes du maillage. La limite entre deux surfaces courbes qui se raccordent sans angle n'est pas tracée. Faces et arêtes restent sélectionnables dans les quatre modes. Le mode est enregistré avec le projet.
+
+![Menu des modes d'affichage](images/fr/display-modes.jpg)
+
+*Les quatre modes, depuis le bouton cube.*
 
 La **grille** (bouton de grille) a deux niveaux de carreaux : les petits (traits fins) valent un dixième des grands (traits épais) ; les deux restent nettement distincts à tous les niveaux de zoom. En zoomant, le pas change par puissances de 10 (0,1 → 1 → 10 → 100…) pour que les carreaux gardent la même taille à l'écran : quand les petits carreaux deviennent trop serrés, ils s'effacent, les traits épais deviennent les traits fins et les traits dix fois plus espacés deviennent les traits épais. L'unité est celle de la bascule **mm / in**.
 
@@ -82,9 +82,9 @@ Le **repère d'origine** (axes, plans centraux, point central) est masqué par d
 | Clic droit + glisser | Lasso : tracez une boucle, les objets entièrement entourés sont sélectionnés. |
 | `Ctrl` + clic dans l'arbre du projet | Ajoute ou retire un objet de la sélection multiple. |
 
-![Multi-sélection de faces et d'un angle](images/fr/multi-selection.jpg)
+![Multi-sélection de deux faces](images/fr/multi-selection.jpg)
 
-*Deux faces et un angle sélectionnés avec `Ctrl` + clic.*
+*Deux faces sélectionnées avec `Ctrl` + clic.*
 
 ### Sélection par rectangle et par lasso
 
@@ -164,7 +164,7 @@ Les formes se placent du côté positif du plan choisi et suivent sa normale, qu
 
 ## 6. Les esquisses
 
-Cliquez **Esquisse**, puis le plan (plan central, plan de construction ou face). Au survol d'un plan central ou d'une face plane, la **grille s'affiche dans ce plan** (les faces courbes n'en montrent pas) ; un clic ouvre l'esquisse sur ce plan. L'éditeur d'esquisse remplace la vue 3D.
+Cliquez **Esquisse**, puis le plan (plan central, plan de construction ou face). Au survol d'un plan central ou d'une face plane, la **grille s'affiche dans ce plan** (les faces courbes n'en montrent pas) ; un clic ouvre l'esquisse sur ce plan. La vue 3D se place alors **face au plan d'esquisse** et reste calée sous le dessin : zoom molette et déplacement agissent sur les deux à la fois. Les objets affichés restent visibles, devant comme derrière le plan, sauf l'ancien tracé de l'esquisse en cours de modification ; les clics portent toujours sur l'esquisse.
 
 ![Grille au survol d'une face](images/fr/sketch-grid-preview.jpg)
 
@@ -176,8 +176,9 @@ Quand une commande utilise l'esquisse (Extruder, Faire tourner, Percer, Balayer�
 
 Sélectionnez une face plane puis cliquez **Esquisse** (ou cliquez la face pendant le choix du plan) :
 
-- la vue 3D se place **face au plan d'esquisse** et reste calée sous le dessin : zoom molette et déplacement agissent sur les deux à la fois. Les objets situés devant le plan sont masqués ; ceux qui sont dessous restent visibles ;
+- l'objet qui porte la face reste affiché sous le dessin, mis en évidence, avec le reste de la scène ;
 - les contours de la face (contour extérieur et trous) **et de toutes les autres faces situées dans le même plan**, sur le même objet ou sur d'autres objets, sont repris comme **segments, arcs et cercles** ordinaires de l'esquisse ;
+- ces contours restent **liés aux objets** : quand un paramètre du projet change (épaisseur de paroi d'un évidage, par exemple), ils sont relus d'après les corps recalculés, l'esquisse est résolue de nouveau et les extrusions qui en dépendent suivent. Les éléments projetés (formes ordinaires, identifiants `proj-n`) ne sont relus qu'au changement d'un paramètre ; un élément projeté supprimé réapparaît alors ;
 - ces éléments ne sont pas liés aux objets : on peut les modifier, les contraindre ou les **supprimer** (`Suppr`). Un élément supprimé ne revient pas : l'objet correspondant n'a plus aucune incidence sur l'esquisse ;
 - chaque contour repris forme **une forme 2D d'un seul tenant** : ses segments restent reliés, les côtés horizontaux ou verticaux le restent et les angles droits restent droits. Une **cote imposée** sur un de ses côtés modifie donc toute la forme, qui **se détache de l'objet 3D d'origine** (l'objet, visible dessous, n'est pas modifié). Les contours de faces différentes restent indépendants.
 
@@ -191,8 +192,41 @@ Sélectionnez une face plane puis cliquez **Esquisse** (ou cliquez la face penda
 - **CONTRAINTES** : horizontale / verticale, coïncidence, tangente, longueur égale, parallèle, perpendiculaire, bloquer, milieu, concentrique, symétrie, géométrie de construction.
 - Couleurs : les éléments non sélectionnés sont orange, l'élément cliqué passe en bleu (pour un rectangle ou une polyligne, seul le côté cliqué).
 - Sélection : clic, `Ctrl`/`Maj` + clic pour ajouter, double-clic pour sélectionner tout un contour ; un clic sur un **point d'intersection** (petit rond orange) le sélectionne, et le bouton *Point* de la barre d'options y crée un point seul (sans point d'intersection sélectionné, ce bouton ouvre l'outil Point) ; `Ctrl` + clic près d'un **angle** sélectionne l'angle (rond orange) : les outils Arrondir un angle et Chanfreiner un angle traitent alors tous les angles sélectionnés.
-- *Aimant* : accroche aux points et à la grille. Les **milieux** des côtés (repère triangle) et les **centres des cercles et des arcs** (croix cerclée verte, avec « Centre ») sont des points d'accrochage à part entière : à moins de 8 pixels d'écran, quel que soit le zoom, le curseur s'y place exactement, que l'aimant de la grille soit coché ou non ; le point reste accroché jusqu'à 11 pixels. Au plus proche des deux, le centre l'emporte à distance égale. Tous les outils de dessin et de déplacement en profitent : un nouveau cercle, une ligne ou un point peut partir exactement du centre d'un cercle ou d'un arc existant. `Ctrl`+`C` / `Ctrl`+`V` pour copier-coller.
+- **Grille** : deux familles de lignes, les **unités** (traits principaux) et leurs **dixièmes** (traits secondaires), comme dans la vue 3D. En zoomant, les lignes secondaires deviennent les unités et de nouveaux dixièmes apparaissent ; en dézoomant, les dixièmes s'effacent, les unités deviennent les dixièmes et de nouvelles unités, dix fois plus espacées, apparaissent (pas en puissances de 10 de l'unité affichée, avec un fondu continu). Le coin du dessin indique le pas des lignes secondaires et celui des lignes principales.
+- *Aimant* : la case accroche le curseur à la grille. L'**accrochage sur la géométrie** fonctionne, lui, que la case soit cochée ou non, et passe avant la grille : à moins de 8 pixels d'écran, quel que soit le zoom, le curseur se place exactement sur le point, qui reste accroché jusqu'à 11 pixels. Sont visés : les **angles et extrémités** (carré orange : sommets d'un rectangle, d'une polyligne ou d'un polygone, jonctions d'un oblong, bouts d'une ligne, d'un arc ou d'une courbe), les **intersections** (croix en X), les **centres** des cercles, des arcs, des ellipses et des arcs d'ellipse (croix cerclée verte, avec « Centre », même en zone vide), les **milieux** des côtés et des arcs (triangle) et, à défaut de tout point précédent, n'importe quel point d'une forme (« Sur la forme »). Le plus proche du curseur l'emporte ; à distance égale : angle, intersection, centre, puis milieu. Pour une intersection ou un centre, les formes concernées sont entourées d'un halo. Les formes de construction comptent aussi. Les outils de dessin profitent de tous ces points ; *Étirer* (en tirant un sommet) et le *Point de centre* de *Répéter en cercle* également. Le **centre d'un polygone** dessiné avec la commande Polygone est lui aussi un point d'accrochage, tant que le polygone reste régulier (déplacé, tourné, symétrisé ou mis à l'échelle uniformément) ; il disparaît si vous déformez le contour. Les polygones des anciens projets et les contours réguliers tracés à la main n'en ont pas. `Ctrl`+`C` / `Ctrl`+`V` pour copier-coller.
 - **Valider** enregistre l'esquisse dans le projet ; **Annuler** l'abandonne.
+
+### Saisir les dimensions dans le dessin
+
+Pendant un tracé, une **saisie flottante** propose les valeurs du **prochain point**. Elles suivent la souris tant que vous ne tapez rien : le tracé à la souris seule fonctionne comme avant.
+
+- **Taper** : tapez directement un chiffre depuis le dessin (ou `Tab`), sans cliquer le champ. Une valeur saisie est **verrouillée** et l'aperçu se met à jour ; les autres champs continuent de suivre la souris. Effacer un champ le libère.
+- `Tab` et `Maj`+`Tab` passent d'un champ à l'autre. `Entrée` (ou ✓) pose le point ; un clic dans le dessin le pose aussi, en respectant les valeurs verrouillées. `Échap` (ou ✕) annule le tracé en cours.
+- La virgule et le point sont acceptés ; les longueurs sont dans l'unité du document (mm ou in), les angles en degrés, positifs dans le sens antihoraire.
+- **Premier point** (et point isolé) : coordonnées **X** et **Y**. **Points suivants** des lignes, polylignes et courbes : **longueur** et **angle** depuis le point précédent. Dans une polyligne ou une courbe, `Entrée` sans rien saisir termine la forme.
+
+| Tracé | Valeurs proposées après le premier point |
+| --- | --- |
+| Ligne, ligne de construction, ligne centrale | Longueur, angle (ligne centrale : longueur totale) |
+| Demi-droite, ligne de référence, axe | Angle |
+| Rectangle 2 points et par le milieu, ellipse | Largeur, hauteur |
+| Rectangle 3 points | Longueur et angle du premier côté, puis hauteur |
+| Cercle | Rayon (centre) ou diamètre et angle (2 points) ; 3 points : corde, puis rayon |
+| Arc 3 points | Longueur et angle de la corde, puis rayon |
+| Arc par le centre, arc concentrique | Rayon et angle de départ, puis angle de l'arc (jusqu'à 360°, négatif dans le sens horaire) et rayon |
+| Arc elliptique | Grand rayon et orientation, petit rayon, angle de départ, angle de l'arc (180° au plus) |
+| Polygone | Rayon, angle, nombre de côtés (3 à 64) |
+| Rainure droite, rainure courbe | Longueur et angle entre les points, puis largeur |
+
+**Place de la saisie** : elle s'accroche au dernier point posé, du côté opposé à la souris, et évite les formes, les aperçus, les cotes, les repères et les poignées. Elle ne bouge que si le tracé vient dessous, et reste en place quand la souris s'en approche ; ses libellés et ses marges laissent passer les clics vers le dessin. Sur un dessin très chargé, elle se range en bordure. Pour un cercle qui grandit vers la saisie, préférez la frappe directe ou `Tab`.
+
+- **Déplacer / Pivoter** : ΔX, ΔY et l'angle sont proposés dès le lancement, avec un **aperçu** ; `Entrée` applique, une seconde fois (sans changement) termine. Cliquer une flèche, le carré ou la poignée ronde ne garde que ses champs. Après `Ctrl`+`V`, la même saisie place la copie.
+- **Étirer** : tirez comme d'habitude, ou **cliquez** un sommet ou un côté sans le glisser, saisissez ΔX et ΔY puis `Entrée`.
+- Dans les panneaux de répétition et les formulaires *Contrainte par type…*, *Motif paramétrique…* et *Courbe par équation*, `Entrée` valide comme le bouton.
+
+![Saisie flottante d'un rectangle](images/fr/sketch-input.jpg)
+
+*Rectangle en cours : la largeur est saisie, la hauteur suit la souris.*
 
 ### Coter une esquisse
 
@@ -213,6 +247,12 @@ Les cotes suivent la norme de dessin industriel (ISO 129-1) : lignes d'attache l
 ### Contraintes : couleur, logos et verrouillage
 
 Un segment, un arc, un cercle ou un sommet tenu par une **contrainte** ou une **cote** s'affiche en **violet**. Il ne peut plus être déplacé, étiré, pivoté, raccourci, arrondi ni chanfreiné directement : un avis rappelle alors comment le libérer. Seule la partie tenue est verrouillée : sur un rectangle dont seul le côté bas est coté, ce côté est violet et les autres restent libres tant qu'ils ne le déplacent pas.
+
+**Indicateur de liberté** : en haut, au centre de la zone de dessin, un cartouche indique en permanence si l'esquisse est *entièrement contrainte*, ou combien de degrés de liberté il lui reste (« 1 degré de liberté » : une cote manque encore). Si deux cotes se contredisent, il passe en rouge et nomme les contraintes en conflit (« Sur-contrainte »).
+
+![Indicateur de degrés de liberté](images/fr/sketch-freedom.jpg)
+
+*L'indicateur de liberté en haut de la zone de dessin : ici, 11 degrés de liberté restent à contraindre.*
 
 - **Modifier une cote** : double-cliquez la cote, tapez la valeur puis `Entrée`. La cote devient *imposée* (violette) et la géométrie est recalculée. Les longueurs, les angles et les diamètres / rayons de cercles peuvent être imposés ; le rayon ou la longueur d'un arc de contour restent des cotes de lecture.
 - **Sélection attendue par contrainte** : *Horizontale / verticale*, *Bloquer* : 1 élément ; *Coïncidence* (extrémités les plus proches), *Tangente* (ligne/cercle ou deux cercles), *Longueur égale*, *Distances égales*, *Parallèle*, *Perpendiculaire*, *Concentrique*, *Rayon égal* : 2 éléments ; *Milieu* : un point et une ligne ; *Symétrie* : deux éléments (axe X ou Y le plus proche) ou deux éléments puis la ligne d'axe.
@@ -252,6 +292,45 @@ Choisissez *Arrondir un angle* ou *Chanfreiner un angle* : un cercle repère cha
 
 *Chanfreiner un angle : deux distances.*
 
+### Décaler une forme
+
+*Décalage* (menu *Retouches*) crée une copie parallèle d'une ligne, d'un arc, d'une courbe, d'un cercle, d'un rectangle ou d'un contour. La forme d'origine et ses cotes ne sont pas modifiées.
+
+- **Forme** : sélectionnez-la avant la commande (plusieurs formes possibles), ou lancez *Décalage* puis cliquez-la. Le contour d'une face repris dans l'esquisse se décale d'un seul tenant, angles raccordés, quand tous ses segments sont sélectionnés ; un segment seul est décalé seul.
+- **Au pointeur** : placez la souris du côté voulu. L'aperçu en pointillés et la distance de la **saisie flottante** suivent le pointeur ; la saisie se tient près de la forme sans la masquer ; la distance est négative à l'intérieur d'une forme fermée. Un clic crée le décalage.
+- **Au clavier** : tapez la distance (décimales acceptées, dans l'unité affichée). Dès la première frappe, le côté est conservé ; l'aperçu se met à jour. Sans signe, le côté du pointeur est gardé. Pour une forme fermée, **-** décale vers l'intérieur et **+** vers l'extérieur ; pour une forme ouverte, **-** passe du côté opposé.
+- `Entrée`, ✓ ou un clic dans le dessin valident ; `Échap` ou ✕ annulent. La copie est sélectionnée et l'outil *Sélectionner* revient.
+- **Distance pilotée** : tapez `=Nom` (ou `=Nom/2 + 1`) à la place d'un nombre pour piloter la distance par un paramètre du projet. La copie reste alors **liée à sa forme d'origine** : quand le paramètre ou la forme d'origine change (cote, congé de la projection…), elle est recalculée, du même côté, et les extrusions qui en dépendent suivent. Une copie liée est recalculée seule : ne lui ajoutez pas de cote.
+- Avec une distance numérique, la copie est **indépendante** : modifier ensuite une cote de la forme d'origine ne la déplace pas. Elle a ses propres côtés, que les autres commandes d'esquisse utilisent comme n'importe quelle forme. Quand deux contours s'entourent, un clic à l'intérieur du plus petit le choisit ; un clic entre les deux choisit la surface qui les sépare.
+
+![Décalage d'esquisse](images/fr/sketch-offset.jpg)
+
+*Décalage extérieur de 5 mm : aperçu en pointillés et distance saisie près de la forme.*
+
+![Décalage piloté par un paramètre](images/fr/sketch-offset-parameter.jpg)
+
+*Distance saisie sous la forme `=Paroi` : la copie reste liée à son paramètre.*
+
+### Régions d'une esquisse et extrusion
+
+Les contours fermés d'une esquisse délimitent des **régions**. Deux contours imbriqués en donnent deux : l'intérieur du plus petit, et la bande qui le sépare du plus grand, percée d'un trou.
+
+- **Choisir** : un clic dans une région la sélectionne seule ; `Ctrl` (ou `Maj`) + clic en ajoute ou en retire une. Le geste est le même dans l'esquisse et dans la vue 3D. Les régions choisies au moment de *Valider* sont proposées à *Extruder*.
+- **Extruder** : toutes les régions choisies sont extrudées en une seule étape ; le panneau indique leur nombre. Avec *Nouveau solide*, chaque région donne son propre corps ; le panneau indique *Corps créés : n* et, quand des régions se touchent par un contour (un cadre et sa région intérieure), propose *Fusionner les régions contiguës* (cochée par défaut) pour n'en faire qu'un seul corps. Les trous d'une région restent vides. Le groupe *Régions de l'esquisse* liste toutes les régions de l'esquisse (numéro, aire, largeur) : cochez-en une sans la cliquer, ce qui permet de choisir une région trop étroite pour le clic. Les *lamelles* (largeur moyenne sous 0,3 mm, souvent le résidu de contours presque confondus) sont signalées, dans la liste et par un avertissement quand l'une est sélectionnée.
+- **Modifier l'esquisse ensuite** : les extrusions sont recalculées d'après leur région, désignée par les éléments de ses contours. Si la région n'existe plus (élément supprimé, contours qui se croisent désormais), un message nomme l'étape : son extrusion garde sa dernière forme. Si le recalcul empêchait une étape suivante de se calculer, l'esquisse est modifiée mais les extrusions gardent leur forme, et la raison est affichée.
+
+![Extrusion de deux régions](images/fr/sketch-regions.jpg)
+
+*Un rectangle et son décalage : les deux régions sélectionnées sont extrudées ensemble.*
+
+![Liste des régions de l'esquisse](images/fr/extrude-regions.jpg)
+
+*Le panneau Extruder liste les régions de l'esquisse (aire, largeur moyenne) : on les coche sans cliquer dans le dessin.*
+
+![Corps créés et fusion des régions contiguës](images/fr/extrude-merge.jpg)
+
+*Bas du panneau : nombre de corps créés et fusion des régions contiguës.*
+
 ### Insérer du texte
 
 La commande *Texte* (menu *Tracés*) affiche ses réglages dans un **panneau à droite de la zone de dessin**, sans recouvrir les barres d'outils. Réglage par défaut : **Arial 12 pt Normal**.
@@ -273,7 +352,7 @@ Le bouton « Autres paramètres » n'existe plus : ses réglages sont rangés l�
 - Les **paramètres de l'esquisse en cours** (nom, expression, unité) se trouvent dans *Projet › Paramètres du projet*, section « Paramètres de l'esquisse en cours ». Ils s'appliquent tout de suite.
 - Le **pas minimal de la grille**, indépendant du projet, se règle dans *Fichier › Préférences*.
 - Les formulaires *Contrainte par type…* et *Motif paramétrique…* s'ouvrent depuis les menus *Contraintes* et *Tracés*.
-- Le nombre de côtés d'un polygone et les bornes d'une courbe d'équation s'affichent directement avec la commande.
+- Le nombre de côtés d'un polygone se saisit dans la saisie flottante du tracé ; les bornes d'une courbe d'équation s'affichent sous la barre avec la commande.
 
 ### Poignées et saisie flottante des commandes d'esquisse
 
@@ -347,7 +426,7 @@ Les commandes à paramètres (mettre à l'échelle, répéter, copier en miroir,
 | Aligner la face sur un plan | Ramène une face plane sur un plan global ou un plan de construction. |
 | Incliner une face | Incline une face plane d'un angle donné (dépouille). |
 | Arêtes |  |
-| Chanfreiner `F` | Chanfreine les arêtes sélectionnées, celles qui entourent une face, ou celles d'un angle ; cochez **Arrondir** dans le panneau pour un arrondi (congé). La commande *Arrondir* est fusionnée dans Chanfreiner. |
+| Chanfreiner `Shift`+`C` | Chanfreine les arêtes sélectionnées ou celles d'un angle (sélectionnez d'abord au moins une arête ou un angle : une face seule laisse la commande grisée ; une fois le panneau ouvert, cliquer une face ajoute les arêtes qui l'entourent) ; cochez **Arrondir** dans le panneau pour un arrondi (congé). La commande *Arrondir* est fusionnée dans Chanfreiner. |
 | Corps |  |
 | Évider | Creuse un corps fermé en gardant une épaisseur de paroi, avec ou sans ouverture de la face sélectionnée. **Direction** de la paroi : intérieur (dimensions extérieures conservées), extérieur (le corps devient la cavité) ou les deux côtés. |
 | Mettre à l'échelle | Met un corps à l'échelle (facteurs X, Y, Z, autour de son centre ou de l'origine). |
@@ -357,7 +436,7 @@ Les commandes à paramètres (mettre à l'échelle, répéter, copier en miroir,
 | Diviser les faces / Diviser par silhouette | Trace une limite sur les faces, selon un plan ou selon le contour vu depuis une direction, sans séparer le corps. *Diviser les faces* se règle avec deux boutons : la face à diviser et le plan de coupe. |
 | Couper un objet | Coupe une esquisse (objet 2D) le long d'un plan de construction, d'une face plane ou d'une surface d'esquisse, prolongé à l'infini. |
 | Placement |  |
-| Déplacer / Copier `M` | Translation et rotation par poignées ou par valeurs. |
+| Déplacer / Copier | Translation et rotation par poignées ou par valeurs. |
 | Aligner | **Face sur face** : `Ctrl`+clic sur une face de l'objet à déplacer, puis sur la face d'arrivée d'un autre objet ; l'objet vient se poser dessus (faces en contact ou, avec *Inverser*, dans le même sens), avec un écart et un angle autour de la normale réglables par poignées. Avec plusieurs objets sélectionnés (sans faces) : aligne leurs minimums, centres ou maximums sur un objet de référence. |
 | Suppression |  |
 | Supprimer `Suppr` | Supprime l'objet sélectionné. |
@@ -461,7 +540,7 @@ Le groupe **SÉLECTION** règle ce que sélectionne un clic sur un corps de mail
 | Poser sur un plan | Pose la face sélectionnée sur un plan (le corps tourne autour de la face puis glisse jusqu'au plan) ; *Inverser* la retourne. |
 | Relief d'après une image | Relief (ou gravure) d'après la luminosité d'une **image** projetée sur les faces sélectionnées ou le corps : distance, résolution, échelle, rotation, décalage, répétition en grille, projection. |
 | Séparer | Sépare les zones non reliées en corps distincts, détache les faces sélectionnées, ou fait un corps de chaque groupe de faces. |
-| Déplacer / Pivoter `M` | Même manipulateur que les volumes : flèches (axe), carrés (plan), anneaux (rotation) ou saisie de la distance selon X, Y, Z ; case *Copier* pour déplacer une copie. Pas de panneau intermédiaire. |
+| Déplacer / Pivoter | Même manipulateur que les volumes : flèches (axe), carrés (plan), anneaux (rotation) ou saisie de la distance selon X, Y, Z ; case *Copier* pour déplacer une copie. Pas de panneau intermédiaire. |
 | Mettre à l'échelle | Échelle uniforme ou par axe, depuis le centre du corps, le centre de sa base ou l'origine. |
 | Supprimer `Suppr` | Supprime les faces sélectionnées ; sans face sélectionnée, supprime les corps sélectionnés. |
 | Convertir en volume | Convertit un corps de maillage **fermé** en volume (corps du mode Volumes) ; la commande a maintenant son icône dans la barre Maillage (méthode *Facettes*, ou *Prismatique* qui aplanit exactement les groupes de faces plans). Un maillage ouvert est refusé : réparez-le d'abord. |
@@ -512,9 +591,9 @@ Le groupe **SÉLECTION** règle ce que sélectionne un clic sur un corps de mail
 - **Utilisation** : chaque ligne indique le nombre d'étapes qui l'emploient ; cliquer ce nombre en déplie la liste.
 - **Supprimer** : *×*. Si le paramètre est employé, un avertissement liste les étapes concernées ; après confirmation elles sont marquées en erreur (« paramètre supprimé »), jamais remplacées par zéro, et gardent leur dernier résultat valide.
 - **Valider** : une seule transaction. Si une étape ne peut plus être calculée (par exemple une paroi plus épaisse que la pièce), rien n'est modifié et le message nomme l'étape en cause et les étapes bloquées en aval.
-- **Utiliser un paramètre** : saisissez `=Nom` (ou `=Nom/2 + 5 mm`) dans un champ de longueur, d'angle ou de nombre, *à la création* (saisie flottante, cadre d'options, hauteur ou profondeur du panneau d'extrusion, y compris la hauteur d'une boîte ou d'un cylindre) comme dans clic droit › *Modifier*. L'objet porte la valeur résolue et sa liaison dans une seule étape (pastille *=*) ; la poignée 3D d'un champ lié ne se tire pas. Un paramètre de longueur n'entre pas dans un champ d'angle, et inversement. **Pas encore** : les cotes saisies pendant le tracé (largeur et longueur de la boîte, rayon), les perçages et les congés, et les commandes dont le champ n'a pas d'équivalent dans l'éditeur d'étape : un message l'indique, saisissez une valeur fixe puis liez-la avec *Modifier*. Dans une cote d'esquisse, écrivez directement le nom du paramètre.
+- **Utiliser un paramètre** : saisissez `=Nom` (ou `=Nom/2 + 5 mm`) dans un champ de longueur, d'angle ou de nombre, *à la création* (saisie flottante, y compris largeur, longueur et rayon pendant le tracé d'une forme (boîte sur un plan oblique exceptée), cadre d'options, hauteur ou profondeur du panneau d'extrusion, rayon, distances et angle du panneau Arrondir / Chanfreiner, profondeur, diamètres et angles du panneau Percer, y compris la hauteur d'une boîte ou d'un cylindre) comme dans clic droit › *Modifier*. L'objet porte la valeur résolue et sa liaison dans une seule étape (pastille *=*) ; la poignée 3D d'un champ lié ne se tire pas. Un paramètre de longueur n'entre pas dans un champ d'angle, et inversement. **Pas encore** : les commandes dont le champ n'a pas d'équivalent dans l'éditeur d'étape : un message l'indique, saisissez une valeur fixe puis liez-la avec *Modifier*. Dans une cote d'esquisse, écrivez directement le nom du paramètre.
 
-> **Astuce** · Annuler (`Ctrl`+`Z`) défait une modification de paramètres comme n'importe quelle étape. Limite : les arêtes d'un congé ou d'un chanfrein sont mémorisées par leurs coordonnées ; un paramètre qui les déplace peut changer le résultat sans erreur.
+> **Astuce** · Annuler (`Ctrl`+`Z`) défait une modification de paramètres comme n'importe quelle étape. Limite : sur les corps encore calculés par l'ancien moteur (étiquette *Maillage* dans l'arbre), les arêtes d'un congé ou d'un chanfrein sont mémorisées par leurs coordonnées ; un paramètre qui les déplace peut changer le résultat, mais un avertissement s'affiche quand le congé n'est plus certain de retrouver ses arêtes. Sur les corps du nouveau noyau, elles sont retrouvées par leur nom.
 
 ## 14. Projets et exports
 
@@ -524,7 +603,7 @@ Le groupe **SÉLECTION** règle ce que sélectionne un clic sur un corps de mail
 
 - **Nouveau** (`Ctrl`+`N`), **Ouvrir** (`Ctrl`+`O`), **Enregistrer** (`Ctrl`+`S`), **Enregistrer sous** : projets au format `.forma.json`.
 - **Quitter** (`Alt`+`F4`), dernière entrée du menu Fichier : ferme l'application. S'il reste des modifications non enregistrées, la fenêtre de confirmation décrite plus bas s'affiche.
-- **Exporter en STL** (binaire), **en OBJ** ou **en STEP** (solide facetté, ISO 10303-21, en mm) : la sélection si des objets sont sélectionnés, sinon toute la scène visible. Le fichier porte le nom du premier objet sélectionné, sinon celui du projet enregistré, sinon *scene-forma*. Le **clic droit sur un volume** (ni maillage, ni esquisse) propose aussi Export STL, Export OBJ et Export STEP (toute la sélection si le volume en fait partie).
+- **Exporter en STL** (binaire), **en OBJ** ou **en STEP** (ISO 10303-21, en mm : surfaces exactes et nom des corps pour les pièces calculées par le nouveau noyau, solide facetté pour les autres : l'arbre du projet marque d'une étiquette *Maillage* les corps concernés, et un message demande confirmation avant un export STEP qui en contient) : la sélection si des objets sont sélectionnés, sinon toute la scène visible. Le fichier porte le nom du premier objet sélectionné, sinon celui du projet enregistré, sinon *scene-forma*. Le **clic droit sur un volume** (ni maillage, ni esquisse) propose aussi Export STL, Export OBJ et Export STEP (toute la sélection si le volume en fait partie).
 
 > **Astuce** · Les coordonnées exportées sont en millimètres, dans le repère de la scène. Les formes courbes non retouchées (sphère, cylindre, cône, tore, spire, tuyau) sont exportées à la [précision d’export](#préférences) choisie dans les Préférences.
 
@@ -573,7 +652,7 @@ Les raccourcis à une lettre sont ignorés quand le curseur est dans un champ de
 | `Ctrl`+`Maj`+`X` | Vue en coupe (activer / désactiver) |
 | `0 (pavé num.)` | Vue isométrique |
 | `F` | Zoom ajusté : cadre les objets visibles |
-| `W` | Bascule filaire / ombré |
+| `W` | Mode d'affichage suivant |
 | `Suppr` | Supprimer l’objet sélectionné (en mode Maillage : les faces sélectionnées, sinon le corps) |
 
 ### Éditeur d’esquisse
@@ -592,6 +671,16 @@ Les raccourcis à une lettre sont ignorés quand le curseur est dans un champ de
 ### Mode Maillage
 
 Seule la touche `Suppr` est conservée.
+
+### Pilotage par une IA
+
+Un assistant compatible MCP (*Model Context Protocol*), comme Claude Code, peut modéliser dans Forma.3D : paramètres ; esquisses sur un plan ou une face, avec contraintes et cotes ; tous les volumes et les retouches (extruder, faire tourner, balayer, raccorder, percer, répéter, copier en miroir, arrondir, chanfreiner, évider, combiner, couper…) ; les commandes du mode Maillage ; la modification des étapes de l’historique ; l’ouverture, l’enregistrement, l’import et l’export de fichiers ; des images de la vue 3D pour vérifier son travail. Chaque action de modélisation crée une étape ordinaire de l’historique, modifiable à la main. Une étape dont le calcul échoue est annulée ; rien n’est exécuté pendant qu’une esquisse ou une commande est ouverte ; un fichier existant n’est remplacé que sur demande. Le programme ne fait lui-même aucun appel à une IA.
+
+**Installation de l’agent** : l’installateur (.exe) propose, après le choix de la langue, d’installer l’agent IA. Il copie dans le répertoire de travail que vous choisissez (par défaut « DocumentsForma Studio Agent », environ 100 Mo) le serveur MCP, un Node.js portable, l’agent « forma3d-modeler » avec ses compétences, le manuel et un dossier `Projets`, puis écrit la déclaration du serveur (`.mcp.json`, et `claude_desktop_config.json` pour Claude Desktop ou un autre client). Forma Studio démarre ensuite avec son serveur disponible ; s’il est fermé, le serveur le relance. Pour l’utiliser avec Claude Code, ouvrez un terminal dans ce répertoire et lancez `claude`.
+
+Activer l’agent ouvre un port de débogage local (127.0.0.1:9333) que les programmes de cet ordinateur peuvent utiliser. Pour le désactiver, supprimez le fichier `agent.txt` du dossier d’installation de Forma Studio ; la désinstallation retire aussi l’agent et conserve le dossier `Projets`. Le paquet MSI n’installe pas l’agent.
+
+Limites : les outils de retouche d’esquisse (ajuster, prolonger, décaler, miroir, projection d’arêtes) et les préférences d’affichage ne sont pas pilotables : l’assistant fournit directement le tracé final.
 
 ## 16. Aide, Préférences et À propos
 

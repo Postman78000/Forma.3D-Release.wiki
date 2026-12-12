@@ -1,21 +1,10 @@
 # Forma.3D · User manual
 
-*Parametric 3D modeller for 3D printing · version 1.2.3*
+*Parametric 3D modeller for 3D printing · version 2.0.3*
 
-## What's new in version 1.2.3
+## What's new in version 2.0.3
 
-- Fix: **Arc selection**: an arc is now selected as a whole, including with Shift + click to add several; previously only the small clicked portion of each arc was shown in blue.
-- Enhancement: **STEP export**: the File menu also exports the project (or the selection) as STEP, and right-clicking a solid offers Export STL, OBJ and STEP; meshes and sketches no longer have these entries.
-- Fix: **Offset face on a curved surface**: the offset applies to the whole selected surface (all its facets), not only the clicked facet.
-- Enhancement: **Customisable toolbars everywhere**: in Mesh and Sketch modes, you can add a command from its menu, move an icon within its bar or remove it by dragging it out of the bar.
-- Enhancement: **Right-click on a mesh**: new *Convert to solid* entry (closed mesh).
-- Enhancement: **Mesh selection highlighted**: when one or more meshes are selected (tree or scene, Ctrl/Shift+click for several), they stay opaque and blue while the other meshes become translucent.
-- Enhancement: **Unified 3D import**: a single *Import a 3D object* command in Mesh mode reads STEP, STL, OBJ and 3MF, and detection of the objects in the file (parts connected to each other) has been fixed; the 3D object button of the Model tab is removed.
-- Enhancement: **Mesh mode**: *Move* directly uses the solids manipulator (translation and rotation), and *Convert to solid* has its icon in the bar.
-- Enhancement: **Analysed 3D import**: STEP, OBJ and STL are imported as meshes; a file with several objects gives as many separate meshes, named “Mesh 1”, “Mesh 2”…
-- Enhancement: **Construction planes moved like bodies**: a plane uses the same manipulator as bodies (arrows, squares and rings in the view, distance typed along X, Y or Z) in place of the former translation and rotation panel and its arrow along the normal.
-- Enhancement: **Vector text and Emboss on a face**: on confirmation, a sketch text becomes closed 2D surfaces (each letter, holes included), selectable like any drawing and editable by double-click. *Emboss* projects these letters (or any closed profile of a visible sketch) onto the flat face you choose on a body, raised or engraved, with a panel at the edge of the 3D view and a live preview.
-- Enhancement: **Sketch: live text and reorganised settings**: the Text command shows its panel (system fonts written in their own font, height in points, bold, italic, underline, strikethrough) on the right of the drawing area, with the text and a blinking cursor in the drawing (default Arial 12 pt Normal). The project tree opens at the top left of the drawing area, below the toolbars; the Draw, Edit and Constraints menus are now shown in full; “Other settings” is replaced by Preferences (grid step) and Project parameters (sketch parameters).
+- Enhancement: **Sketch grid**: units (main lines) and tenths (secondary lines) that follow the zoom in powers of 10, as in the 3D view.
 
 ## 1. The interface
 
@@ -38,10 +27,10 @@
 | Gesture | Action |
 | --- | --- |
 | Middle-click + drag | Pan the view, in 3D as in 2D. |
-| `Shift` + middle-click + drag | Rotate the view around the pivot. |
+| `Shift` + middle-click + drag | Rotate the view around the pivot, with no stop (you can go under the part and keep rotating). |
 | Wheel | Zoom in / out. |
 
-The **rotation pivot** is the centre of the selected object, otherwise the centre of all the objects, otherwise the centre of the scene. The *Pivot* selector chooses *Global centre* or *Selected object*; the *View* selector chooses the *Isometric* or *Perspective* projection. To its right, the *Display* selector chooses the display mode: *Normal* (shaded, the default), *Shading* (shaded, ambient light) or *Wireframe* (pure wireframe, real edges). Depending on the mode, a check box appears next to it for its option: **Show wireframe** in Shading, **Show hidden edges** in Wireframe. This selector and the cube button's menu set the same mode.
+The **rotation pivot** is the centre of the selected object, otherwise the centre of all the objects, otherwise the centre of the scene. The *Pivot* selector chooses *Global centre* or *Selected object*; the *View* selector chooses the *Isometric* or *Perspective* projection. To its right, the *Display* selector chooses the **display mode**; this selector and the cube button's menu offer the same four modes.
 
 ![Navigation cube](images/en-GB/viewcube.jpg)
 
@@ -60,7 +49,18 @@ The **rotation pivot** is the centre of the selected object, otherwise the centr
 
 *Select, select edges, rotate, grid, display mode and origin.*
 
-The **Display mode** button (cube) opens a menu: *Shaded* (default); *Wireframe (silhouettes)* (the original wireframe: sharp edges and outlines); *Shaded, ambient light*: faces lit by an ambient light and a light that follows the camera (no visible face turns black), without cast shadows, with the **Show wireframe** box that draws the visible real edges on top; *Pure wireframe (edges)*: only the real edges are drawn (face boundaries and curved edges of bodies, mesh edges of mesh objects), with the **Show hidden edges** box that adds, as pale dashes, those a face would hide. In pure wireframe, faces and edges remain selectable as in the original wireframe. The mode and the boxes are saved with the project.
+The **Display mode** button (cube) opens a menu of four modes; the `W` key cycles through them in this order:
+
+- *Shaded* (default): shaded faces, with no lines;
+- *Shaded, visible edges*: the same faces, with the visible edges as thin lines;
+- *Wireframe, visible edges*: faces are not painted but still hide the edges behind them;
+- *Wireframe*: all edges, front and back, inner parts included, with the same continuous line.
+
+The lines are the real edges of bodies (sharp edges, the boundaries between fillets and flat faces, and the outlines of curved surfaces, which follow the rotation of the view) and, for mesh objects, all the mesh edges. The boundary between two curved surfaces that blend without an angle is not drawn. Faces and edges remain selectable in all four modes. The mode is saved with the project.
+
+![Display mode menu](images/en-GB/display-modes.jpg)
+
+*The four modes, from the cube button.*
 
 The **grid** (grid button) has two levels of squares: the small ones (thin lines) are a tenth of the large ones (thick lines); the two stay clearly distinct at every zoom level. As you zoom, the step changes by powers of 10 (0.1 → 1 → 10 → 100…) so the squares keep the same size on screen: when the small squares become too dense, they fade out, the thick lines become the thin lines and the lines ten times further apart become the thick lines. The unit is that of the **mm / in** toggle.
 
@@ -82,9 +82,9 @@ The **origin** (axes, central planes, centre point) is hidden by default; it app
 | Right-click + drag | Lasso: draw a loop; the objects entirely inside it are selected. |
 | `Ctrl` + click in the project tree | Adds an object to, or removes it from, the multiple selection. |
 
-![Multiple selection of faces and a corner](images/en-GB/multi-selection.jpg)
+![Multiple selection of two faces](images/en-GB/multi-selection.jpg)
 
-*Two faces and a corner selected with `Ctrl` + click.*
+*Two faces selected with `Ctrl` + click.*
 
 ### Rectangle and lasso selection
 
@@ -164,7 +164,7 @@ Shapes are placed on the positive side of the chosen plane and follow its normal
 
 ## 6. Sketches
 
-Click **Sketch**, then the plane (central plane, construction plane or face). When you hover over a central plane or a flat face, the **grid appears in that plane** (curved faces show none); a click opens the sketch on that plane. The sketch editor replaces the 3D view.
+Click **Sketch**, then the plane (central plane, construction plane or face). When you hover over a central plane or a flat face, the **grid appears in that plane** (curved faces show none); a click opens the sketch on that plane. The 3D view then turns to **face the sketch plane** and stays aligned under the drawing: wheel zoom and panning act on both at once. Displayed objects remain visible, in front of and behind the plane, except the previous outline of the sketch being edited; clicks always act on the sketch.
 
 ![Grid when hovering over a face](images/en-GB/sketch-grid-preview.jpg)
 
@@ -176,8 +176,9 @@ When a command uses the sketch (Extrude, Revolve, Drill, Sweep…), the sketch i
 
 Select a planar face, then click **Sketch** (or click the face while choosing the plane):
 
-- the 3D view turns to **face the sketch plane** and stays aligned under the drawing: wheel zoom and panning act on both at once. Objects in front of the plane are hidden; those below remain visible;
+- the object that carries the face stays displayed under the drawing, highlighted, with the rest of the scene;
 - the outlines of the face (outer outline and holes) **and of every other face lying in the same plane**, on the same object or on other objects, are taken over as ordinary sketch **segments, arcs and circles**;
+- these outlines stay **linked to the objects**: when a project parameter changes (the wall thickness of a hollow, for example), they are read again from the recomputed bodies, the sketch is solved again and the extrusions that depend on it follow. Projected elements (ordinary shapes, ids `proj-n`) are only refreshed when a parameter changes; a deleted projected element comes back then;
 - these items are not linked to the objects: you can edit, constrain or **delete** them (`Del`). A deleted item does not come back: the corresponding object no longer affects the sketch;
 - each outline taken over forms **a single 2D shape**: its segments stay joined, horizontal or vertical sides stay so, and right angles stay square. A **driving dimension** on one of its sides therefore changes the whole shape, which **detaches from the original 3D object** (the object, visible below, is not modified). Outlines of different faces remain independent.
 
@@ -191,8 +192,41 @@ Select a planar face, then click **Sketch** (or click the face while choosing th
 - **CONSTRAINTS**: horizontal / vertical, coincident, tangent, equal length, parallel, perpendicular, lock, midpoint, concentric, symmetry, construction geometry.
 - Colours: unselected items are orange; the item clicked turns blue (for a rectangle or a polyline, only the side clicked).
 - Selection: click, `Ctrl`/`Shift` + click to add, double-click to select a whole outline; clicking an **intersection point** (small orange circle) selects it, and the *Point* button of the options bar creates a single point there (with no intersection point selected, this button opens the Point tool); `Ctrl` + click near a **corner** selects the corner (orange circle): the Fillet a corner and Chamfer a corner tools then process all the selected corners.
-- *Snap*: snaps to points and to the grid. The **midpoints** of sides (triangle marker) and the **centres of circles and arcs** (green circled cross, labelled “Centre”) are snap points in their own right: within 8 screen pixels, at any zoom, the cursor is placed on them exactly, whether or not the grid snap box is ticked; a snapped point stays snapped up to 11 pixels. Of the two, the nearer wins, and the centre wins at equal distance. Every drawing and move tool benefits: a new circle, line or point can start exactly at the centre of an existing circle or arc. `Ctrl`+`C` / `Ctrl`+`V` to copy and paste.
+- **Grid**: two families of lines, the **units** (main lines) and their **tenths** (secondary lines), as in the 3D view. Zooming in, the secondary lines become the units and new tenths appear; zooming out, the tenths fade away, the units become the tenths and new units, ten times further apart, appear (steps in powers of 10 of the displayed unit, with a continuous fade). The corner of the drawing shows the step of the secondary lines and of the main lines.
+- *Snap*: the box snaps the cursor to the grid. **Geometry snapping** works whether or not the box is ticked, and takes precedence over the grid: within 8 screen pixels, at any zoom, the cursor is placed exactly on the point, which stays snapped up to 11 pixels. The targets are **corners and end points** (orange square: vertices of a rectangle, polyline or polygon, junctions of a slot, ends of a line, arc or curve), **intersections** (X cross), the **centres** of circles, arcs, ellipses and elliptical arcs (green circled cross, labelled “Centre”, even in empty space), the **midpoints** of sides and arcs (triangle) and, when none of these is in range, any point on a shape. The nearest to the cursor wins; at equal distance: corner, intersection, centre, then midpoint. For an intersection or a centre, the shapes concerned are highlighted with a halo. Construction shapes count too. Drawing tools use all these points, as do *Stretch* (when dragging a vertex) and the centre point of the circular pattern. The **centre of a polygon** drawn with the Polygon command is a snap point too, as long as the polygon stays regular (moved, rotated, mirrored or uniformly scaled); it disappears once you deform the outline. Polygons from older projects and regular outlines drawn by hand have none. `Ctrl`+`C` / `Ctrl`+`V` to copy and paste.
 - **OK** saves the sketch in the project; **Cancel** abandons it.
+
+### Entering dimensions in the drawing
+
+While you draw, a **floating input** offers the values of the **next point**. They follow the mouse as long as you type nothing: drawing with the mouse alone works as before.
+
+- **Typing**: type a digit straight from the drawing (or press `Tab`), without clicking the field. A typed value is **locked** and the preview updates; the other fields keep following the mouse. Clearing a field releases it.
+- `Tab` and `Shift`+`Tab` move between fields. `Enter` (or ✓) places the point; a click in the drawing places it too, keeping the locked values. `Esc` (or ✕) cancels the shape in progress.
+- Both the comma and the point are accepted; lengths use the document unit (mm or in), angles are in degrees, positive anticlockwise.
+- **First point** (and single points): **X** and **Y** coordinates. **Following points** of lines, polylines and curves: **length** and **angle** from the previous point. In a polyline or a curve, `Enter` with nothing typed finishes the shape.
+
+| Shape | Values offered after the first point |
+| --- | --- |
+| Line, construction line, centre line | Length, angle (centre line: total length) |
+| Ray, reference line, axis | Angle |
+| 2-point and centre rectangle, ellipse | Width, height |
+| 3-point rectangle | Length and angle of the first side, then height |
+| Circle | Radius (centre) or diameter and angle (2 points); 3 points: chord, then radius |
+| 3-point arc | Chord length and angle, then radius |
+| Centre arc, concentric arc | Radius and start angle, then arc angle (up to 360°, negative clockwise) and radius |
+| Elliptical arc | Major radius and orientation, minor radius, start angle, arc angle (180° at most) |
+| Polygon | Radius, angle, number of sides (3 to 64) |
+| Straight slot, curved slot | Length and angle between points, then width |
+
+**Where the input sits**: it is anchored to the last point placed, on the side away from the mouse, and avoids shapes, previews, dimensions, markers and handles. It moves only if the drawing comes under it, and stays put when the mouse approaches; its labels and margins let clicks through to the drawing. In a crowded drawing it moves to the edge. For a circle growing towards the input, prefer typing directly or `Tab`.
+
+- **Move / Rotate**: ΔX, ΔY and the angle are offered as soon as the command starts, with a **preview**; `Enter` applies, and a second time (with no change) finishes. Clicking an arrow, the square or the round handle keeps only its fields. After `Ctrl`+`V`, the same input places the copy.
+- **Stretch**: drag as usual, or **click** a vertex or a side without dragging, type ΔX and ΔY, then press `Enter`.
+- In the pattern panels and the *Constraint by type…*, *Parametric pattern…* and *Equation curve* forms, `Enter` confirms like the button.
+
+![Floating input of a rectangle](images/en-GB/sketch-input.jpg)
+
+*Rectangle in progress: the width is typed, the height follows the mouse.*
 
 ### Dimensioning a sketch
 
@@ -213,6 +247,12 @@ Dimensions follow the technical drawing standard (ISO 129-1): extension lines sl
 ### Constraints: colour, badges and locking
 
 A segment, arc, circle or vertex held by a **constraint** or a **dimension** is shown in **purple**. It can no longer be moved, stretched, rotated, shortened, filleted or chamfered directly: a notice reminds you how to free it. Only the part that is held is locked: on a rectangle where only the bottom side is dimensioned, that side is purple and the others stay free as long as they do not move it.
+
+**Freedom indicator**: at the top centre of the drawing area, a badge always shows whether the sketch is *fully constrained*, or how many degrees of freedom it still has (“1 degree of freedom”: a dimension is still missing). If two dimensions contradict each other, it turns red and names the conflicting constraints (“Over-constrained”).
+
+![Degrees of freedom indicator](images/en-GB/sketch-freedom.jpg)
+
+*The freedom indicator at the top of the drawing area: here 11 degrees of freedom are still free.*
 
 - **Edit a dimension**: double-click the dimension, type the value, then `Enter`. The dimension becomes *driving* (purple) and the geometry is recalculated. Lengths, angles and circle diameters / radii can be driven; the radius or length of an outline arc remain reference dimensions.
 - **Selection expected by each constraint**: *Horizontal / vertical*, *Lock*: 1 item; *Coincident* (nearest ends), *Tangent* (line/circle or two circles), *Equal length*, *Equal distances*, *Parallel*, *Perpendicular*, *Concentric*, *Equal radius*: 2 items; *Midpoint*: a point and a line; *Symmetry*: two items (nearest X or Y axis) or two items, then the axis line.
@@ -252,6 +292,45 @@ Choose *Fillet a corner* or *Chamfer a corner*: a circle marks each possible cor
 
 *Chamfer a corner: two distances.*
 
+### Offsetting a shape
+
+*Offset* (*Edit* menu) creates a parallel copy of a line, arc, curve, circle, rectangle or outline. The original shape and its dimensions are not changed.
+
+- **Shape**: select it before the command (several shapes are possible), or start *Offset* and then click it. A face outline taken into the sketch is offset as a single piece, corners joined, when all its segments are selected; a single segment is offset on its own.
+- **With the pointer**: move the mouse to the wanted side. The dashed preview and the distance in the **floating input** follow the pointer; the input stays near the shape without covering it; the distance is negative inside a closed shape. A click creates the offset.
+- **With the keyboard**: type the distance (decimals accepted, in the displayed unit). From the first keystroke the side is kept; the preview updates. Without a sign, the pointer side is kept. For a closed shape, **-** offsets inwards and **+** outwards; for an open shape, **-** switches to the opposite side.
+- `Enter`, ✓ or a click in the drawing confirm; `Esc` or ✕ cancel. The copy is selected and the *Select* tool comes back.
+- **Driven distance**: type `=Name` (or `=Name/2 + 1`) instead of a number to drive the distance with a project parameter. The copy then stays **linked to its source shape**: when the parameter or the source changes (dimension, projection…), it is recomputed on the same side, and the extrusions that depend on it follow. A linked copy is recomputed on its own: do not add a dimension to it.
+- With a numeric distance, the copy is **independent**: changing a dimension of the original shape afterwards does not move it. It has its own sides, which the other sketch commands use like any shape. When one outline surrounds another, a click inside the smaller one picks it; a click between them picks the surface that separates them.
+
+![Sketch offset](images/en-GB/sketch-offset.jpg)
+
+*5 mm outward offset: dashed preview and distance typed near the shape.*
+
+![Offset driven by a parameter](images/en-GB/sketch-offset-parameter.jpg)
+
+*Distance typed as `=Paroi`: the copy stays linked to its parameter.*
+
+### Sketch regions and extrusion
+
+The closed outlines of a sketch bound **regions**. Two nested outlines give two of them: the inside of the smaller one, and the band that separates it from the larger one, with a hole in it.
+
+- **Choosing**: a click in a region selects it alone; `Ctrl` (or `Shift`) + click adds or removes one. The gesture is the same in the sketch and in the 3D view. The regions chosen when you press *OK* are offered to *Extrude*.
+- **Extruding**: all the chosen regions are extruded in a single step; the panel shows how many. With *New body*, each region gives its own body; the panel shows *Bodies created: n* and, when regions share an outline (a frame and its inner region), offers *Merge adjoining regions* (ticked by default) to make a single body. The holes of a region stay empty. The *Sketch regions* group lists every region of the sketch (number, area, width): tick one without clicking it, which makes it possible to choose a region too narrow to click. *Slivers* (mean width under 0.3 mm, often left over by almost coincident outlines) are flagged in the list and by a warning when one is selected.
+- **Changing the sketch afterwards**: extrusions are recalculated from their region, identified by the elements of its outlines. If the region no longer exists (deleted element, outlines that now cross), a message names the step: its extrusion keeps its last shape. If the recalculation would stop a later step from being computed, the sketch is changed but the extrusions keep their shape, and the reason is shown.
+
+![Extruding two regions](images/en-GB/sketch-regions.jpg)
+
+*A rectangle and its offset: the two selected regions are extruded together.*
+
+![Sketch region list](images/en-GB/extrude-regions.jpg)
+
+*The Extrude panel lists the sketch regions (area, mean width): tick them without clicking in the drawing.*
+
+![Bodies created and merging of contiguous regions](images/en-GB/extrude-merge.jpg)
+
+*Bottom of the panel: number of bodies created and merging of contiguous regions.*
+
 ### Inserting text
 
 The *Text* command (*Draw* menu) shows its settings in a **panel on the right edge of the drawing area**, without covering the toolbars. Default setting: **Arial 12 pt Normal**.
@@ -273,7 +352,7 @@ The “Other settings” button is gone: its settings now sit where they belong.
 - The **parameters of the sketch being edited** (name, expression, unit) are in *Project › Project parameters*, in the “Parameters of the sketch being edited” section. They apply immediately.
 - The **minimum grid step**, which does not depend on the project, is set in *File › Preferences*.
 - The *Constraint by type…* and *Parametric pattern…* forms open from the *Constraints* and *Draw* menus.
-- A polygon's number of sides and the range of an equation curve are shown directly with the command.
+- A polygon's number of sides is typed in the floating input of the shape; the range of an equation curve is shown under the toolbar with the command.
 
 ### Handles and floating input in sketch commands
 
@@ -347,7 +426,7 @@ Commands with parameters (scale, repeat, mirror copy, revolve, loft, drill, thic
 | Align face to plane | Brings a planar face onto a global plane or a construction plane. |
 | Tilt face | Tilts a planar face by a given angle (draft). |
 | Edges |  |
-| Chamfer `F` | Chamfers the selected edges, those around a face, or those of a corner; tick **Fillet** in the panel for a rounded edge. The *Fillet* command is merged into Chamfer. |
+| Chamfer `Shift`+`C` | Chamfers the selected edges or those of a corner (select at least one edge or corner first: a face alone leaves the command grayed out; once the panel is open, clicking a face adds the edges around it); tick **Fillet** in the panel for a rounded edge. The *Fillet* command is merged into Chamfer. |
 | Bodies |  |
 | Hollow | Hollows a closed body, keeping a wall of the given thickness, with or without opening the selected face. Wall **direction**: inside (outer dimensions kept), outside (the body becomes the cavity) or both sides. |
 | Scale | Scales a body (X, Y, Z factors, about its centre or the origin). |
@@ -357,7 +436,7 @@ Commands with parameters (scale, repeat, mirror copy, revolve, loft, drill, thic
 | Split faces / Split by silhouette | Draws a boundary on the faces, along a plane or along the outline seen from a direction, without separating the body. *Split faces* is set with two buttons: the face to divide and the cutting plane. |
 | Cut an object | Cuts a sketch (2D object) along a construction plane, a flat face or a sketch surface, extended to infinity. |
 | Placement |  |
-| Move / Copy `M` | Translation and rotation with handles or values. |
+| Move / Copy | Translation and rotation with handles or values. |
 | Align | **Face to face**: `Ctrl`+click a face of the object to move, then the target face of another object; the object comes to rest on it (faces in contact or, with *Flip*, in the same direction), with a gap and an angle about the normal adjustable with handles. With several objects selected (no faces): aligns their minimums, centres or maximums to a reference object. |
 | Deletion |  |
 | Delete `Del` | Deletes the selected object. |
@@ -461,7 +540,7 @@ The **SELECTION** group sets what a click on a mesh body selects: *Whole body* (
 | Place on a plane | Places the selected face on a plane (the body turns around the face, then slides to the plane); *Flip* turns it over. |
 | Relief from an image | Relief (or engraving) based on the brightness of an **image** projected onto the selected faces or the body: distance, resolution, scale, rotation, offset, repetition in a grid, projection. |
 | Separate | Separates unconnected areas into distinct bodies, detaches the selected faces, or makes a body of each face group. |
-| Move / Rotate `M` | Same manipulator as solids: arrows (axis), squares (plane), rings (rotation) or a distance typed along X, Y, Z; *Copy* box to move a copy. No intermediate panel. |
+| Move / Rotate | Same manipulator as solids: arrows (axis), squares (plane), rings (rotation) or a distance typed along X, Y, Z; *Copy* box to move a copy. No intermediate panel. |
 | Scale | Uniform or per-axis scaling, from the body centre, the centre of its base or the origin. |
 | Delete `Del` | Deletes the selected faces; with no face selected, deletes the selected bodies. |
 | Convert to solid | Converts a **closed** mesh body into a solid (a Solids mode body); the command now has its icon in the Mesh bar (*Facets* method, or *Prismatic*, which flattens planar face groups exactly). An open mesh is refused: repair it first. |
@@ -512,9 +591,9 @@ The **SELECTION** group sets what a click on a mesh body selects: *Whole body* (
 - **Usage**: each row shows how many steps use it; click the number to list them.
 - **Delete**: *×*. If the parameter is used, a warning lists the steps concerned; once confirmed they are flagged as errors (“parameter deleted”), never replaced by zero, and keep their last valid result.
 - **Apply**: a single transaction. If a step can no longer be computed (for example a wall thicker than the part), nothing is changed and the message names the step at fault and the steps blocked downstream.
-- **Using a parameter**: type `=Name` (or `=Name/2 + 5 mm`) in a length, angle or number field, *at creation* (floating input, options panel, height or depth in the extrusion panel, including the height of a box or cylinder) as well as in right-click › *Edit*. The object carries the resolved value and its link in a single step (*=* badge); the 3D handle of a linked field cannot be dragged. A length parameter does not go into an angle field, and vice versa. **Not yet**: dimensions typed while drawing (box width and length, radius), holes and fillets, and commands whose field has no equivalent in the step editor: a message says so, enter a fixed value then link it with *Edit*. In a sketch dimension, write the parameter name directly.
+- **Using a parameter**: type `=Name` (or `=Name/2 + 5 mm`) in a length, angle or number field, *at creation* (floating input, including width, length and radius while drawing a shape (except a box on an oblique plane), options panel, height or depth in the extrusion panel, radius, distances and angle in the Fillet / Chamfer panel, depth, diameters and angles in the Drill panel, including the height of a box or cylinder) as well as in right-click › *Edit*. The object carries the resolved value and its link in a single step (*=* badge); the 3D handle of a linked field cannot be dragged. A length parameter does not go into an angle field, and vice versa. **Not yet**: commands whose field has no equivalent in the step editor: a message says so, enter a fixed value then link it with *Edit*. In a sketch dimension, write the parameter name directly.
 
-> **Tip** · Undo (`Ctrl`+`Z`) reverts a parameter change like any other step. Limit: the edges of a fillet or chamfer are remembered by their coordinates; a parameter that moves them can change the result without an error.
+> **Tip** · Undo (`Ctrl`+`Z`) reverts a parameter change like any other step. Limit: on bodies still computed by the older engine (*Mesh* tag in the tree), the edges of a fillet or chamfer are remembered by their coordinates; a parameter that moves them can change the result, but a warning appears when the fillet can no longer be sure to find its edges. On bodies of the new kernel, edges are found by name.
 
 ## 14. Projects and exports
 
@@ -524,7 +603,7 @@ The **SELECTION** group sets what a click on a mesh body selects: *Whole body* (
 
 - **New** (`Ctrl`+`N`), **Open** (`Ctrl`+`O`), **Save** (`Ctrl`+`S`), **Save as**: projects in the `.forma.json` format.
 - **Exit** (`Alt`+`F4`), the last entry of the File menu: closes the program. If there are unsaved changes, the confirmation window described below is shown.
-- **Export as STL** (binary), **as OBJ** or **as STEP** (faceted solid, ISO 10303-21, in mm): the selection if objects are selected, otherwise the whole visible scene. The file is named after the first selected object, otherwise the saved project, otherwise *scene-forma*. **Right-clicking a solid** (not a mesh or a sketch) also offers Export STL, Export OBJ and Export STEP (the whole selection if the solid is part of it).
+- **Export as STL** (binary), **as OBJ** or **as STEP** (ISO 10303-21, in mm: exact surfaces and body names for parts computed by the new kernel, faceted solid for the others: the project tree tags the bodies concerned with a *Mesh* label, and a message asks for confirmation before a STEP export that contains some): the selection if objects are selected, otherwise the whole visible scene. The file is named after the first selected object, otherwise the saved project, otherwise *scene-forma*. **Right-clicking a solid** (not a mesh or a sketch) also offers Export STL, Export OBJ and Export STEP (the whole selection if the solid is part of it).
 
 > **Tip** · Exported coordinates are in millimetres, in the coordinate system of the scene, whatever the unit shown. Curved shapes that have not been edited (sphere, cylinder, cone, torus, coil, pipe) are exported at the [export precision](#preferences) chosen in Preferences.
 
@@ -573,7 +652,7 @@ Single-letter shortcuts are ignored while the cursor is in an input field or a w
 | `Ctrl`+`Shift`+`X` | Section view (on / off) |
 | `0 (numpad)` | Isometric view |
 | `F` | Zoom to fit: frames the visible objects |
-| `W` | Wireframe / shaded toggle |
+| `W` | Next display mode |
 | `Delete` | Delete the selected object (in Mesh mode: the selected faces, otherwise the body) |
 
 ### Sketch editor
@@ -592,6 +671,16 @@ Single-letter shortcuts are ignored while the cursor is in an input field or a w
 ### Mesh mode
 
 Only `Del` is kept.
+
+### AI control
+
+An assistant compatible with MCP (*Model Context Protocol*), such as Claude Code, can model in Forma.3D: parameters; sketches on a plane or a face, with constraints and dimensions; all the solid and editing commands (extrude, revolve, sweep, loft, drill, repeat, mirror copy, fillet, chamfer, hollow, combine, cut…); the Mesh mode commands; editing history steps; opening, saving, importing and exporting files; pictures of the 3D view to check its work. Each modelling action creates an ordinary history step that you can edit by hand. A step that cannot be computed is undone; nothing runs while a sketch or a command is open; an existing file is replaced only on request. The program itself makes no AI calls.
+
+**Installing the agent**: after the language choice, the installer (.exe) offers to install the AI agent. It copies into the working folder you choose (by default “DocumentsForma Studio Agent”, about 100 MB) the MCP server, a portable Node.js, the “forma3d-modeler” agent with its skills, the manual and a `Projets` folder, then writes the server declaration (`.mcp.json`, and `claude_desktop_config.json` for Claude Desktop or another client). Forma Studio then starts with its server available; if it is closed, the server restarts it. To use it with Claude Code, open a terminal in that folder and run `claude`.
+
+Enabling the agent opens a local debugging port (127.0.0.1:9333) that programs on this computer can use. To disable it, delete the `agent.txt` file in the Forma Studio installation folder; uninstalling also removes the agent and keeps the `Projets` folder. The MSI package does not install the agent.
+
+Limits: the sketch editing tools (trim, extend, offset, mirror, edge projection) and the display preferences cannot be controlled: the assistant supplies the final outline directly.
 
 ## 16. Help, Preferences and About
 

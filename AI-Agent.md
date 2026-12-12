@@ -1,6 +1,6 @@
 # AI agent: model in plain language
 
-Forma.3D can be driven by an AI assistant that supports **MCP** (*Model Context Protocol*), such as Claude Code or Claude Desktop. You describe the part and the agent builds it **in the real application**, in front of you, with the same commands you would use.
+Forma.3D can be driven by an AI assistant that supports **MCP** (*Model Context Protocol*), such as Claude Code, Claude Desktop or GitHub Copilot (VS Code). You describe the part and the agent builds it **in the real application**, in front of you, with the same commands you would use.
 
 > **Good to know** · The program itself contains no AI and calls no service: the assistant, installed separately, controls Forma.3D. Every action creates an **ordinary history step** that you can edit, reorder or undo by hand.
 
@@ -25,6 +25,17 @@ Safeguards: a step whose computation fails is cancelled; nothing runs while a sk
 2. Pick the working folder (default `Documents\Forma Studio Agent`, about 100 MB). The installer copies the MCP server, a portable Node.js, the “forma3d-modeler” agent with its skills, the manual and a `Projets` folder.
 3. For **Claude Code**: open a terminal in that folder and run `claude`. Forma Studio starts by itself with its server; if it is closed, the server relaunches it.
 4. For **Claude Desktop** or another MCP client: merge the supplied `claude_desktop_config.json` (stdio server: the folder's `node.exe`, argument `forma-mcp.mjs`, variables `FORMA_EXE` and `FORMA_WORKDIR`).
+5. For **GitHub Copilot** (VS Code): see below.
+
+### Using GitHub Copilot in VS Code
+
+The installer also prepares the Copilot version of the agent in the same folder: `.vscode/mcp.json` (the `forma3d` server), `.github/agents/forma3d-modeler.agent.md` (custom agent), `.github/skills/` (skills) and `.github/copilot-instructions.md`.
+
+1. Open the agent folder in VS Code (recent version, GitHub Copilot Chat extension).
+2. In the Chat view, switch to **Agent mode**, then start the server: command “MCP: List Servers” › `forma3d` › Start, and trust it when asked.
+3. Pick the **forma3d-modeler** agent in the agent picker and describe your part: the prompts below work as they are.
+
+> **Good to know** · The Copilot version is generated from the Claude agent and has not been proven on complex parts: the `forma_*` tools are the same, but behavior depends on the model chosen in Copilot. If the tools do not show up, check that the `forma3d` server is started and ticked in the Chat tools list.
 
 > **Security** · Enabling the agent opens a local debugging port (127.0.0.1:9333) that programs on this computer can use. To turn it off, delete the `agent.txt` file in Forma Studio's installation folder. Uninstalling removes the agent and keeps `Projets`.
 

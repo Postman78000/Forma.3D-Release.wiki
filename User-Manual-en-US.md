@@ -680,7 +680,32 @@ An assistant compatible with MCP (*Model Context Protocol*), such as Claude Code
 
 **With GitHub Copilot**: open the agent folder in VS Code (GitHub Copilot Chat extension), switch the Chat view to Agent mode, start the “forma3d” server (“MCP: List Servers” command) and trust it, then pick the “forma3d-modeler” agent in the agent picker. The Copilot version is generated from the Claude one; its behavior depends on the model chosen in Copilot.
 
-**With Codex, Gemini CLI, Mistral Vibe or Grok Build**: these clients read the folder's instructions (`AGENTS.md`, or `GEMINI.md` for Gemini), so they need no dedicated agent. Start the client in the agent folder and accept it as a trusted folder if asked (Codex and Vibe ignore the configuration of an untrusted folder), then check that the “forma3d” server is connected. These configurations follow each client's documentation but have not been tried with each one; if the client does not load the skills, the instructions tell it to read `.agents/skills/forma3d-mcp/SKILL.md` before modeling.
+**With Codex, Gemini CLI, Mistral Vibe or Grok Build**: GPT, Gemini, Mistral and Grok are models; what matters is the command-line client that runs them. These four clients read the folder's instructions (`AGENTS.md`, or `GEMINI.md` for Gemini), so none of them needs a dedicated agent: these files hold the full instructions of the “forma3d-modeler” agent. The skills are in `.agents/skills`; if the client does not load them, the instructions tell it to read `.agents/skills/forma3d-mcp/SKILL.md` before modeling. In every case, start the client from the agent folder. These configurations follow each client's documentation but have not been tried with each one.
+
+#### OpenAI Codex
+
+- Server configuration: `.codex/config.toml` (`[mcp_servers.forma3d]` table). Codex only loads a folder's configuration if you have trusted the folder.
+- Instructions: `AGENTS.md`; skills: `.agents/skills`, loaded by Codex.
+- Run `codex` in the agent folder, then type `/mcp`: the “forma3d” server should appear connected, with its tools.
+
+#### Gemini CLI
+
+- Server configuration: `.gemini/settings.json` (`mcpServers` key). Instructions: `GEMINI.md`.
+- Run `gemini` in the agent folder, then `/mcp` to check that “forma3d” is connected.
+- Automatic loading of the skills is not verified: the instructions ask to read `forma3d-mcp/SKILL.md` before modeling.
+- Google states that Gemini CLI is replaced by Antigravity CLI for some accounts since June 18, 2026: that client keeps its configuration elsewhere, and the installer does not prepare it.
+
+#### Mistral Vibe
+
+- Server configuration: `.vibe/config.toml` (`[[mcp_servers]]` entry, `transport = "stdio"`). Instructions: `AGENTS.md`; skills: `.agents/skills`.
+- Vibe only loads a folder's configuration, instructions and skills if you have trusted the folder.
+- Run `vibe` in the agent folder; the `/mcp` command lists the servers and lets you enable or hide them.
+
+#### Grok Build
+
+- Server configuration: `.grok/config.toml` (`[mcp_servers.forma3d]` table). Instructions: `AGENTS.md` (whether Grok Build reads it is not verified).
+- Run `grok` in the agent folder; `grok mcp list` shows the declared servers and `grok mcp doctor forma3d` diagnoses the connection.
+- Loading of the skills is not verified: the instructions ask to read `forma3d-mcp/SKILL.md` before modeling.
 
 Enabling the agent opens a local debugging port (127.0.0.1:9333) that programs on this computer can use. To disable it, delete the `agent.txt` file in the Forma Studio installation folder; uninstalling also removes the agent and keeps the `Projets` folder. The MSI package does not install the agent.
 

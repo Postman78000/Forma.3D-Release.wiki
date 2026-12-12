@@ -680,7 +680,32 @@ Un assistant compatible MCP (*Model Context Protocol*), comme Claude Code, GitHu
 
 **Avec GitHub Copilot** : ouvrez le répertoire de l’agent dans VS Code (extension GitHub Copilot Chat), passez la vue Chat en mode Agent, démarrez le serveur « forma3d » (commande « MCP : Liste des serveurs ») et acceptez de lui faire confiance, puis choisissez l’agent « forma3d-modeler » dans le sélecteur d’agents. La version Copilot est générée à partir de celle de Claude ; son comportement dépend du modèle choisi dans Copilot.
 
-**Avec Codex, Gemini CLI, Mistral Vibe ou Grok Build** : ces clients lisent les consignes du répertoire (`AGENTS.md`, ou `GEMINI.md` pour Gemini) : ils n’ont pas besoin d’un agent dédié. Lancez le client dans le répertoire de l’agent et acceptez-le comme dossier de confiance s’il le demande (Codex et Vibe ignorent la configuration d’un dossier non approuvé), puis vérifiez que le serveur « forma3d » est connecté. Ces configurations suivent la documentation de chaque client mais n’ont pas été essayées avec chacun ; si le client ne charge pas les compétences, les consignes lui demandent de lire `.agents/skills/forma3d-mcp/SKILL.md` avant de modéliser.
+**Avec Codex, Gemini CLI, Mistral Vibe ou Grok Build** : GPT, Gemini, Mistral et Grok sont des modèles ; ce qui compte est le client en ligne de commande qui les fait tourner. Ces quatre clients lisent les consignes du répertoire (`AGENTS.md`, ou `GEMINI.md` pour Gemini) : ils n’ont pas besoin d’un agent dédié, car ces fichiers contiennent les consignes complètes de l’agent « forma3d-modeler ». Les compétences sont dans `.agents/skills` ; si le client ne les charge pas, les consignes lui demandent de lire `.agents/skills/forma3d-mcp/SKILL.md` avant de modéliser. Dans tous les cas, lancez le client depuis le répertoire de l’agent. Ces configurations suivent la documentation de chaque client mais n’ont pas été essayées avec chacun.
+
+#### OpenAI Codex
+
+- Configuration du serveur : `.codex/config.toml` (table `[mcp_servers.forma3d]`). Codex ne charge la configuration d’un dossier que si vous l’avez approuvé (« trusted »).
+- Consignes : `AGENTS.md` ; compétences : `.agents/skills`, chargées par Codex.
+- Lancez `codex` dans le répertoire de l’agent, puis tapez `/mcp` : le serveur « forma3d » doit apparaître connecté, avec ses outils.
+
+#### Gemini CLI
+
+- Configuration du serveur : `.gemini/settings.json` (clé `mcpServers`). Consignes : `GEMINI.md`.
+- Lancez `gemini` dans le répertoire de l’agent, puis `/mcp` pour vérifier que « forma3d » est connecté.
+- Le chargement automatique des compétences n’est pas vérifié : les consignes demandent de lire `forma3d-mcp/SKILL.md` avant de modéliser.
+- Google indique que Gemini CLI est remplacé par Antigravity CLI pour certains comptes depuis le 18 juin 2026 : ce client range sa configuration ailleurs, et l’installateur ne la prépare pas.
+
+#### Mistral Vibe
+
+- Configuration du serveur : `.vibe/config.toml` (entrée `[[mcp_servers]]`, `transport = "stdio"`). Consignes : `AGENTS.md` ; compétences : `.agents/skills`.
+- Vibe ne charge la configuration, les consignes et les compétences d’un dossier que si vous l’avez approuvé (« trusted folder »).
+- Lancez `vibe` dans le répertoire de l’agent ; la commande `/mcp` affiche les serveurs et permet de les activer ou de les masquer.
+
+#### Grok Build
+
+- Configuration du serveur : `.grok/config.toml` (table `[mcp_servers.forma3d]`). Consignes : `AGENTS.md` (sa lecture par Grok Build n’est pas vérifiée).
+- Lancez `grok` dans le répertoire de l’agent ; `grok mcp list` affiche les serveurs déclarés et `grok mcp doctor forma3d` diagnostique la connexion.
+- Le chargement des compétences n’est pas vérifié : les consignes demandent de lire `forma3d-mcp/SKILL.md` avant de modéliser.
 
 Activer l’agent ouvre un port de débogage local (127.0.0.1:9333) que les programmes de cet ordinateur peuvent utiliser. Pour le désactiver, supprimez le fichier `agent.txt` du dossier d’installation de Forma Studio ; la désinstallation retire aussi l’agent et conserve le dossier `Projets`. Le paquet MSI n’installe pas l’agent.
 

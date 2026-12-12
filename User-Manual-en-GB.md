@@ -1,10 +1,10 @@
 # Forma.3D · User manual
 
-*Parametric 3D modeller for 3D printing · version 2.0.7*
+*Parametric 3D modeller for 3D printing · version 2.0.8*
 
-## What's new in version 2.0.7
+## What's new in version 2.0.8
 
-- Enhancement: **Choice of AI clients at install time**: the installer asks which clients to set up (Claude, GitHub Copilot, Cursor, Codex, Gemini CLI, Mistral Vibe, Grok Build), with several choices possible, and only installs their files.
+- Enhancement: **Modelling agent**: the agent first analyses the drawing or sketch, orders the operations by their dependencies, and can go back to an earlier step to rebuild in another order.
 
 ## 1. The interface
 

@@ -1,6 +1,6 @@
 # Agent IA : modéliser en langage naturel
 
-Forma.3D peut être piloté par un assistant IA compatible **MCP** (*Model Context Protocol*), comme Claude Code, Claude Desktop ou GitHub Copilot (VS Code). Vous décrivez la pièce, l'agent la construit **dans le vrai logiciel**, sous vos yeux, avec les mêmes commandes que vous.
+Forma.3D peut être piloté par un assistant IA compatible **MCP** (*Model Context Protocol*), comme Claude Code, Claude Desktop, GitHub Copilot (VS Code) ou Cursor. Vous décrivez la pièce, l'agent la construit **dans le vrai logiciel**, sous vos yeux, avec les mêmes commandes que vous.
 
 > **À retenir** · Le programme ne contient aucune IA et n'appelle aucun service : c'est l'assistant, installé à part, qui commande Forma.3D. Chaque action crée une **étape ordinaire de l'historique**, que vous pouvez modifier, déplacer ou annuler à la main.
 

@@ -1,6 +1,6 @@
 # AI agent: model in plain language
 
-Forma.3D can be driven by an AI assistant that supports **MCP** (*Model Context Protocol*), such as Claude Code, Claude Desktop or GitHub Copilot (VS Code). You describe the part and the agent builds it **in the real application**, in front of you, with the same commands you would use.
+Forma.3D can be driven by an AI assistant that supports **MCP** (*Model Context Protocol*), such as Claude Code, Claude Desktop, GitHub Copilot (VS Code) or Cursor. You describe the part and the agent builds it **in the real application**, in front of you, with the same commands you would use.
 
 > **Good to know** · The program itself contains no AI and calls no service: the assistant, installed separately, controls Forma.3D. Every action creates an **ordinary history step** that you can edit, reorder or undo by hand.
 

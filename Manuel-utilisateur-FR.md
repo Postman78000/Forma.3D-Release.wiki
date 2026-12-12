@@ -4,7 +4,7 @@
 
 ## Nouveautés de la version 2.0.5
 
-- Évolution : **Agent IA pour Cursor** : l’installateur prépare aussi le sous-agent « forma3d-modeler » et le serveur MCP pour Cursor (`.cursor/`).
+- Évolution : **Agent IA et pièces symétriques** : l’agent « forma3d-modeler » modélise une seule moitié d’une pièce symétrique, la copie avec la copie en miroir puis réunit les deux corps, au lieu de redessiner l’autre moitié.
 
 ## 1. L'interface
 

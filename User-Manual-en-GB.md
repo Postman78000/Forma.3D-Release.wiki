@@ -4,7 +4,7 @@
 
 ## What's new in version 2.0.5
 
-- Enhancement: **AI agent for Cursor**: the installer also sets up the “forma3d-modeler” subagent and the MCP server for Cursor (`.cursor/`).
+- Enhancement: **AI agent and symmetric parts**: the “forma3d-modeler” agent models a single half of a symmetric part, copies it with Mirror copy and joins the two bodies, instead of drawing the other half again.
 
 ## 1. The interface
 

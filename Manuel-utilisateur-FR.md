@@ -1,8 +1,8 @@
 # Forma.3D · Manuel d'utilisation
 
-*Modeleur 3D paramétrique pour l'impression 3D · version 2.0.6*
+*Modeleur 3D paramétrique pour l'impression 3D · version 2.0.7*
 
-## Nouveautés de la version 2.0.6
+## Nouveautés de la version 2.0.7
 
 - Évolution : **Choix des clients IA à l’installation** : l’installateur demande quels clients configurer (Claude, GitHub Copilot, Cursor, Codex, Gemini CLI, Mistral Vibe, Grok Build), plusieurs choix possibles, et n’installe que leurs fichiers.
 

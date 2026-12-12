@@ -49,6 +49,12 @@ L'installateur prépare, dans le répertoire de l'agent, `.cursor/mcp.json` (ser
 2. Dans les paramètres de Cursor, rubrique **MCP**, activez le serveur `forma3d`.
 3. Dans le chat en mode Agent, demandez votre pièce ou invoquez le sous-agent `forma3d-modeler`.
 
+**Exemple de prompt pour Cursor** (pièce symétrique : l'agent modélise une moitié, la copie en miroir et réunit les deux corps) :
+
+> Utilise le sous-agent forma3d-modeler. Crée un nouveau projet Forma.3D et modélise un support en U symétrique : largeur totale 80 mm (paramètre `Largeur`), hauteur 40 mm, profondeur 30 mm, épaisseur 4 mm. Perce deux trous de 5 mm sur chaque aile, à 10 mm du bord supérieur. Arrondis les angles du fond avec un rayon de 3 mm. Fais une capture isométrique et donne-moi les encombrements.
+
+L'agent doit construire une seule aile, la copier avec `forma_mirror`, réunir les corps avec `forma_combine`, puis arrondir à la fin. Cet exemple n'est pas illustré : il n'a pas été essayé dans Cursor.
+
 > **À savoir** · Cette configuration suit des guides et la documentation de Cursor mais n'a pas été essayée avec lui : le format exact des sous-agents n'a pas été vérifié dans la documentation officielle.
 
 ### Utiliser Codex (GPT), Gemini CLI, Mistral Vibe ou Grok Build

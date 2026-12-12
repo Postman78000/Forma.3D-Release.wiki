@@ -49,6 +49,12 @@ The installer prepares `.cursor/mcp.json` (the `forma3d` server) and the `.curso
 2. In Cursor's settings, **MCP** section, enable the `forma3d` server.
 3. In the chat in Agent mode, ask for your part or invoke the `forma3d-modeler` subagent.
 
+**Example prompt for Cursor** (symmetric part: the agent models one half, mirrors it and joins the two bodies):
+
+> Use the forma3d-modeler subagent. Create a new Forma.3D project and model a symmetric U-shaped bracket: 80 mm overall width (a `Width` parameter), 40 mm high, 30 mm deep, 4 mm thick. Drill two 5 mm holes in each wing, 10 mm from the top edge. Fillet the bottom corners with a 3 mm radius. Take an isometric capture and give me the bounding box.
+
+The agent should build one wing, copy it with `forma_mirror`, join the bodies with `forma_combine`, then fillet last. This example is not illustrated: it has not been tried in Cursor.
+
 > **Good to know** · This setup follows guides and Cursor's documentation but has not been tried with it: the exact subagent format was not verified in the official documentation.
 
 ### Using Codex (GPT), Gemini CLI, Mistral Vibe or Grok Build

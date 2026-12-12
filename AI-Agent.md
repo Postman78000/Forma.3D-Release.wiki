@@ -26,6 +26,7 @@ Safeguards: a step whose computation fails is cancelled; nothing runs while a sk
 3. For **Claude Code**: open a terminal in that folder and run `claude`. Forma Studio starts by itself with its server; if it is closed, the server relaunches it.
 4. For **Claude Desktop** or another MCP client: merge the supplied `claude_desktop_config.json` (stdio server: the folder's `node.exe`, argument `forma-mcp.mjs`, variables `FORMA_EXE` and `FORMA_WORKDIR`).
 5. For **GitHub Copilot** (VS Code): see below.
+6. For **OpenAI Codex**, **Gemini CLI**, **Mistral Vibe** or **Grok Build**: see further down.
 
 ### Using GitHub Copilot in VS Code
 
@@ -38,6 +39,21 @@ The installer also prepares the Copilot version of the agent in the same folder:
 > **Good to know** · The Copilot version is generated from the Claude agent and has not been proven on complex parts: the `forma_*` tools are the same, but behavior depends on the model chosen in Copilot. If the tools do not show up, check that the `forma3d` server is started and ticked in the Chat tools list.
 
 > **Security** · Enabling the agent opens a local debugging port (127.0.0.1:9333) that programs on this computer can use. To turn it off, delete the `agent.txt` file in Forma Studio's installation folder. Uninstalling removes the agent and keeps `Projets`.
+
+### Using Codex (GPT), Gemini CLI, Mistral Vibe or Grok Build
+
+GPT, Gemini, Mistral and Grok are models: what matters is the **client** running them. These four command-line clients read an instructions file (`AGENTS.md`, or `GEMINI.md` for Gemini), so none of them needs a dedicated agent: the installer puts the full “forma3d-modeler” instructions there, with the skills in `.agents/skills/` and each client's own server declaration.
+
+| Client | Configuration written | Instructions |
+| --- | --- | --- |
+| OpenAI Codex | `.codex/config.toml` | `AGENTS.md`, skills in `.agents/skills` |
+| Gemini CLI | `.gemini/settings.json` | `GEMINI.md` |
+| Mistral Vibe | `.vibe/config.toml` | `AGENTS.md`, skills in `.agents/skills` |
+| Grok Build | `.grok/config.toml` | `AGENTS.md` |
+
+Start the client in the agent folder and accept it as a **trusted folder** if asked (Codex and Vibe ignore the configuration of an untrusted folder). Then check that the `forma3d` server is connected (`/mcp` in Codex, Gemini and Vibe).
+
+> **Good to know** · These configurations follow each client's documentation but have not been tried with each one. Gemini CLI and Grok Build may not load skills by themselves: the instructions then ask to read `.agents/skills/forma3d-mcp/SKILL.md` before modeling. GPT, Gemini and Grok models are also available in GitHub Copilot: the Copilot agent above uses them unchanged.
 
 ## Writing a good prompt
 

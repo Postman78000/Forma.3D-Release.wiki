@@ -4,7 +4,7 @@
 
 ## Nouveautés de la version 2.0.3
 
-- Évolution : **Grille d'esquisse** : unités (traits principaux) et dixièmes (traits secondaires) qui suivent le zoom par puissances de 10, comme dans la vue 3D.
+- Évolution : **Agent IA pour GitHub Copilot** : l’installateur prépare aussi l’agent « forma3d-modeler » et le serveur MCP pour VS Code (`.vscode/mcp.json`, `.github/`), en plus de Claude Code et Claude Desktop.
 
 ## 1. L'interface
 
@@ -674,9 +674,11 @@ Seule la touche `Suppr` est conservée.
 
 ### Pilotage par une IA
 
-Un assistant compatible MCP (*Model Context Protocol*), comme Claude Code, peut modéliser dans Forma.3D : paramètres ; esquisses sur un plan ou une face, avec contraintes et cotes ; tous les volumes et les retouches (extruder, faire tourner, balayer, raccorder, percer, répéter, copier en miroir, arrondir, chanfreiner, évider, combiner, couper…) ; les commandes du mode Maillage ; la modification des étapes de l’historique ; l’ouverture, l’enregistrement, l’import et l’export de fichiers ; des images de la vue 3D pour vérifier son travail. Chaque action de modélisation crée une étape ordinaire de l’historique, modifiable à la main. Une étape dont le calcul échoue est annulée ; rien n’est exécuté pendant qu’une esquisse ou une commande est ouverte ; un fichier existant n’est remplacé que sur demande. Le programme ne fait lui-même aucun appel à une IA.
+Un assistant compatible MCP (*Model Context Protocol*), comme Claude Code ou GitHub Copilot (VS Code), peut modéliser dans Forma.3D : paramètres ; esquisses sur un plan ou une face, avec contraintes et cotes ; tous les volumes et les retouches (extruder, faire tourner, balayer, raccorder, percer, répéter, copier en miroir, arrondir, chanfreiner, évider, combiner, couper…) ; les commandes du mode Maillage ; la modification des étapes de l’historique ; l’ouverture, l’enregistrement, l’import et l’export de fichiers ; des images de la vue 3D pour vérifier son travail. Chaque action de modélisation crée une étape ordinaire de l’historique, modifiable à la main. Une étape dont le calcul échoue est annulée ; rien n’est exécuté pendant qu’une esquisse ou une commande est ouverte ; un fichier existant n’est remplacé que sur demande. Le programme ne fait lui-même aucun appel à une IA.
 
-**Installation de l’agent** : l’installateur (.exe) propose, après le choix de la langue, d’installer l’agent IA. Il copie dans le répertoire de travail que vous choisissez (par défaut « DocumentsForma Studio Agent », environ 100 Mo) le serveur MCP, un Node.js portable, l’agent « forma3d-modeler » avec ses compétences, le manuel et un dossier `Projets`, puis écrit la déclaration du serveur (`.mcp.json`, et `claude_desktop_config.json` pour Claude Desktop ou un autre client). Forma Studio démarre ensuite avec son serveur disponible ; s’il est fermé, le serveur le relance. Pour l’utiliser avec Claude Code, ouvrez un terminal dans ce répertoire et lancez `claude`.
+**Installation de l’agent** : l’installateur (.exe) propose, après le choix de la langue, d’installer l’agent IA. Il copie dans le répertoire de travail que vous choisissez (par défaut « Documents\\Forma Studio Agent », environ 100 Mo) le serveur MCP, un Node.js portable, l’agent « forma3d-modeler » avec ses compétences, le manuel et un dossier `Projets`, puis écrit la déclaration du serveur (`.mcp.json` pour Claude Code, `claude_desktop_config.json` pour Claude Desktop ou un autre client, `.vscode/mcp.json` pour GitHub Copilot), ainsi que la version Copilot de l’agent (`.github/`). Forma Studio démarre ensuite avec son serveur disponible ; s’il est fermé, le serveur le relance. Pour l’utiliser avec Claude Code, ouvrez un terminal dans ce répertoire et lancez `claude`.
+
+**Avec GitHub Copilot** : ouvrez le répertoire de l’agent dans VS Code (extension GitHub Copilot Chat), passez la vue Chat en mode Agent, démarrez le serveur « forma3d » (commande « MCP : Liste des serveurs ») et acceptez de lui faire confiance, puis choisissez l’agent « forma3d-modeler » dans le sélecteur d’agents. La version Copilot est générée à partir de celle de Claude ; son comportement dépend du modèle choisi dans Copilot.
 
 Activer l’agent ouvre un port de débogage local (127.0.0.1:9333) que les programmes de cet ordinateur peuvent utiliser. Pour le désactiver, supprimez le fichier `agent.txt` du dossier d’installation de Forma Studio ; la désinstallation retire aussi l’agent et conserve le dossier `Projets`. Le paquet MSI n’installe pas l’agent.
 

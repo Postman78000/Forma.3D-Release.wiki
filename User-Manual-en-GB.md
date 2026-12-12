@@ -1,8 +1,8 @@
 # Forma.3D · User manual
 
-*Parametric 3D modeller for 3D printing · version 2.0.4*
+*Parametric 3D modeller for 3D printing · version 2.0.5*
 
-## What's new in version 2.0.4
+## What's new in version 2.0.5
 
 - Enhancement: **AI agent for Cursor**: the installer also sets up the “forma3d-modeler” subagent and the MCP server for Cursor (`.cursor/`).
 

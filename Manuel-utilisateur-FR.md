@@ -1,8 +1,8 @@
 # Forma.3D · Manuel d'utilisation
 
-*Modeleur 3D paramétrique pour l'impression 3D · version 2.0.4*
+*Modeleur 3D paramétrique pour l'impression 3D · version 2.0.5*
 
-## Nouveautés de la version 2.0.4
+## Nouveautés de la version 2.0.5
 
 - Évolution : **Agent IA pour Cursor** : l’installateur prépare aussi le sous-agent « forma3d-modeler » et le serveur MCP pour Cursor (`.cursor/`).
 

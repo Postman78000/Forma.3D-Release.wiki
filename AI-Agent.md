@@ -26,7 +26,8 @@ Safeguards: a step whose computation fails is cancelled; nothing runs while a sk
 3. For **Claude Code**: open a terminal in that folder and run `claude`. Forma Studio starts by itself with its server; if it is closed, the server relaunches it.
 4. For **Claude Desktop** or another MCP client: merge the supplied `claude_desktop_config.json` (stdio server: the folder's `node.exe`, argument `forma-mcp.mjs`, variables `FORMA_EXE` and `FORMA_WORKDIR`).
 5. For **GitHub Copilot** (VS Code): see below.
-6. For **OpenAI Codex**, **Gemini CLI**, **Mistral Vibe** or **Grok Build**: see further down.
+6. For **Cursor**: see further down.
+7. For **OpenAI Codex**, **Gemini CLI**, **Mistral Vibe** or **Grok Build**: see further down.
 
 ### Using GitHub Copilot in VS Code
 
@@ -39,6 +40,16 @@ The installer also prepares the Copilot version of the agent in the same folder:
 > **Good to know** · The Copilot version is generated from the Claude agent and has not been proven on complex parts: the `forma_*` tools are the same, but behavior depends on the model chosen in Copilot. If the tools do not show up, check that the `forma3d` server is started and ticked in the Chat tools list.
 
 > **Security** · Enabling the agent opens a local debugging port (127.0.0.1:9333) that programs on this computer can use. To turn it off, delete the `agent.txt` file in Forma Studio's installation folder. Uninstalling removes the agent and keeps `Projets`.
+
+### Using Cursor
+
+The installer prepares `.cursor/mcp.json` (the `forma3d` server) and the `.cursor/agents/forma3d-modeler.md` subagent in the agent folder. Cursor also reads `AGENTS.md` and the skills in `.agents/skills`.
+
+1. Open the agent folder in Cursor.
+2. In Cursor's settings, **MCP** section, enable the `forma3d` server.
+3. In the chat in Agent mode, ask for your part or invoke the `forma3d-modeler` subagent.
+
+> **Good to know** · This setup follows guides and Cursor's documentation but has not been tried with it: the exact subagent format was not verified in the official documentation.
 
 ### Using Codex (GPT), Gemini CLI, Mistral Vibe or Grok Build
 

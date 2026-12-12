@@ -4,7 +4,7 @@
 
 ## What's new in version 2.0.4
 
-- Enhancement: **AI agent for other clients**: the installer also sets up the “forma3d-modeler” agent and the MCP server for GitHub Copilot (VS Code), OpenAI Codex, Gemini CLI, Mistral Vibe and Grok Build, in addition to Claude Code and Claude Desktop.
+- Enhancement: **AI agent for Cursor**: the installer also sets up the “forma3d-modeler” subagent and the MCP server for Cursor (`.cursor/`).
 
 ## 1. The interface
 
@@ -674,11 +674,13 @@ Only `Del` is kept.
 
 ### AI control
 
-An assistant compatible with MCP (*Model Context Protocol*), such as Claude Code, GitHub Copilot (VS Code), OpenAI Codex, Gemini CLI, Mistral Vibe or Grok Build, can model in Forma.3D: parameters; sketches on a plane or a face, with constraints and dimensions; all the solid and editing commands (extrude, revolve, sweep, loft, drill, repeat, mirror copy, fillet, chamfer, hollow, combine, cut…); the Mesh mode commands; editing history steps; opening, saving, importing and exporting files; pictures of the 3D view to check its work. Each modeling action creates an ordinary history step that you can edit by hand. A step that cannot be computed is undone; nothing runs while a sketch or a command is open; an existing file is replaced only on request. The program itself makes no AI calls.
+An assistant compatible with MCP (*Model Context Protocol*), such as Claude Code, GitHub Copilot (VS Code), Cursor, OpenAI Codex, Gemini CLI, Mistral Vibe or Grok Build, can model in Forma.3D: parameters; sketches on a plane or a face, with constraints and dimensions; all the solid and editing commands (extrude, revolve, sweep, loft, drill, repeat, mirror copy, fillet, chamfer, hollow, combine, cut…); the Mesh mode commands; editing history steps; opening, saving, importing and exporting files; pictures of the 3D view to check its work. Each modeling action creates an ordinary history step that you can edit by hand. A step that cannot be computed is undone; nothing runs while a sketch or a command is open; an existing file is replaced only on request. The program itself makes no AI calls.
 
 **Installing the agent**: after the language choice, the installer (.exe) offers to install the AI agent. It copies into the working folder you choose (by default “Documents\\Forma Studio Agent”, about 100 MB) the MCP server, a portable Node.js, the “forma3d-modeler” agent with its skills, the manual and a `Projets` folder, then writes the server declaration (`.mcp.json` for Claude Code, `claude_desktop_config.json` for Claude Desktop or another client, `.vscode/mcp.json` for GitHub Copilot), along with the Copilot version of the agent (`.github/`) and, for the other clients, their instructions (`AGENTS.md`, `GEMINI.md`), skills (`.agents/skills`) and configuration (`.codex/config.toml`, `.gemini/settings.json`, `.vibe/config.toml`, `.grok/config.toml`). Forma Studio then starts with its server available; if it is closed, the server restarts it. To use it with Claude Code, open a terminal in that folder and run `claude`.
 
 **With GitHub Copilot**: open the agent folder in VS Code (GitHub Copilot Chat extension), switch the Chat view to Agent mode, start the “forma3d” server (“MCP: List Servers” command) and trust it, then pick the “forma3d-modeler” agent in the agent picker. The Copilot version is generated from the Claude one; its behavior depends on the model chosen in Copilot.
+
+**With Cursor**: open the agent folder in Cursor. It finds the server declaration (`.cursor/mcp.json`), the “forma3d-modeler” subagent (`.cursor/agents/`), the instructions (`AGENTS.md`) and the skills (`.agents/skills`). Open Cursor's settings, MCP section, and enable the “forma3d” server; then, in the chat in Agent mode, ask for a part or invoke the “forma3d-modeler” subagent. This setup follows Cursor's documentation and guides but has not been tried with it.
 
 **With Codex, Gemini CLI, Mistral Vibe or Grok Build**: GPT, Gemini, Mistral and Grok are models; what matters is the command-line client that runs them. These four clients read the folder's instructions (`AGENTS.md`, or `GEMINI.md` for Gemini), so none of them needs a dedicated agent: these files hold the full instructions of the “forma3d-modeler” agent. The skills are in `.agents/skills`; if the client does not load them, the instructions tell it to read `.agents/skills/forma3d-mcp/SKILL.md` before modeling. In every case, start the client from the agent folder. These configurations follow each client's documentation but have not been tried with each one.
 

@@ -26,7 +26,8 @@ Garde-fous : une étape dont le calcul échoue est annulée ; rien n'est exécut
 3. Pour **Claude Code** : ouvrez un terminal dans ce répertoire et lancez `claude`. Forma Studio démarre tout seul avec son serveur ; s'il est fermé, le serveur le relance.
 4. Pour **Claude Desktop** ou un autre client MCP : fusionnez le fichier `claude_desktop_config.json` fourni (serveur en stdio : `node.exe` du dossier, argument `forma-mcp.mjs`, variables `FORMA_EXE` et `FORMA_WORKDIR`).
 5. Pour **GitHub Copilot** (VS Code) : voir ci-dessous.
-6. Pour **OpenAI Codex**, **Gemini CLI**, **Mistral Vibe** ou **Grok Build** : voir plus bas.
+6. Pour **Cursor** : voir plus bas.
+7. Pour **OpenAI Codex**, **Gemini CLI**, **Mistral Vibe** ou **Grok Build** : voir plus bas.
 
 ### Utiliser GitHub Copilot dans VS Code
 
@@ -39,6 +40,16 @@ L'installateur prépare aussi, dans le même répertoire, la version Copilot de 
 > **À savoir** · La version Copilot est générée à partir de l'agent Claude et n'a pas été éprouvée sur des pièces complexes : les outils `forma_*` sont les mêmes, mais le comportement dépend du modèle choisi dans Copilot. Si les outils n'apparaissent pas, vérifiez que le serveur `forma3d` est démarré et coché dans la liste des outils du Chat.
 
 > **Sécurité** · Activer l'agent ouvre un port de débogage local (127.0.0.1:9333) que les programmes de cet ordinateur peuvent utiliser. Pour le désactiver, supprimez le fichier `agent.txt` du dossier d'installation de Forma Studio. La désinstallation retire l'agent et conserve `Projets`.
+
+### Utiliser Cursor
+
+L'installateur prépare, dans le répertoire de l'agent, `.cursor/mcp.json` (serveur `forma3d`) et le sous-agent `.cursor/agents/forma3d-modeler.md`. Cursor lit aussi `AGENTS.md` et les compétences de `.agents/skills`.
+
+1. Ouvrez le répertoire de l'agent dans Cursor.
+2. Dans les paramètres de Cursor, rubrique **MCP**, activez le serveur `forma3d`.
+3. Dans le chat en mode Agent, demandez votre pièce ou invoquez le sous-agent `forma3d-modeler`.
+
+> **À savoir** · Cette configuration suit des guides et la documentation de Cursor mais n'a pas été essayée avec lui : le format exact des sous-agents n'a pas été vérifié dans la documentation officielle.
 
 ### Utiliser Codex (GPT), Gemini CLI, Mistral Vibe ou Grok Build
 

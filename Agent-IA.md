@@ -22,7 +22,7 @@ Garde-fous : une étape dont le calcul échoue est annulée ; rien n'est exécut
 ## Installer l'agent
 
 1. Lancez l'installateur de Forma Studio (.exe). Après le choix de la langue, il propose **d'installer l'agent IA**.
-2. Choisissez le répertoire de travail (par défaut `Documents\Forma Studio Agent`, environ 100 Mo). L'installateur y copie le serveur MCP, un Node.js portable, l'agent « forma3d-modeler » avec ses compétences, le manuel et un dossier `Projets`.
+2. Choisissez le répertoire de travail (par défaut `Documents\Forma Studio Agent`, environ 100 Mo) et **cochez les clients IA à configurer** (plusieurs choix possibles) : Claude Code / Claude Desktop, GitHub Copilot, Cursor, OpenAI Codex, Gemini CLI, Mistral Vibe, Grok Build. L'installateur copie le serveur MCP, un Node.js portable, le manuel et un dossier `Projets`, puis, pour les seuls clients cochés, l'agent « forma3d-modeler » et la déclaration du serveur. Votre choix est conservé à la mise à jour ; décocher un client en relançant l'installateur retire ses fichiers.
 3. Pour **Claude Code** : ouvrez un terminal dans ce répertoire et lancez `claude`. Forma Studio démarre tout seul avec son serveur ; s'il est fermé, le serveur le relance.
 4. Pour **Claude Desktop** ou un autre client MCP : fusionnez le fichier `claude_desktop_config.json` fourni (serveur en stdio : `node.exe` du dossier, argument `forma-mcp.mjs`, variables `FORMA_EXE` et `FORMA_WORKDIR`).
 5. Pour **GitHub Copilot** (VS Code) : voir ci-dessous.

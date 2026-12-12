@@ -16,4 +16,6 @@ Documentation de la version 2.0.3 · Documentation for version 2.0.3
 
 Le programme affiche son manuel dans sa propre langue : menu « ? » › Aide, ou touche F1. · The program opens the manual in its own language: “?” menu › Help, or F1.
 
+**Agent IA · AI agent** : [Modéliser en langage naturel](Agent-IA) · [Model in plain language](AI-Agent)
+
 [Téléchargements · Downloads](https://github.com/Postman78000/Forma.3D-Release)

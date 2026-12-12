@@ -1,0 +1,88 @@
+# Agent IA : modéliser en langage naturel
+
+Forma.3D peut être piloté par un assistant IA compatible **MCP** (*Model Context Protocol*), comme Claude Code ou Claude Desktop. Vous décrivez la pièce, l'agent la construit **dans le vrai logiciel**, sous vos yeux, avec les mêmes commandes que vous.
+
+> **À retenir** · Le programme ne contient aucune IA et n'appelle aucun service : c'est l'assistant, installé à part, qui commande Forma.3D. Chaque action crée une **étape ordinaire de l'historique**, que vous pouvez modifier, déplacer ou annuler à la main.
+
+## Ce que l'agent sait faire
+
+| Domaine | Exemples |
+| --- | --- |
+| Projet et fichiers | nouveau projet, ouvrir, enregistrer, importer (STEP, STL, OBJ, 3MF, SVG, image), exporter (STL, OBJ, STEP) |
+| Paramètres | créer des noms (`Largeur`, `Epaisseur`…), les lier aux cotes par `=Largeur` |
+| Esquisses | tracés sur un plan ou une face, contraintes et cotes, projection, décalage, texte |
+| Volumes | boîte, cylindre, sphère, tore, tuyau, spire, extruder, faire tourner, balayer, raccorder, épaissir, nervure, marquer, percer, répéter, copier en miroir |
+| Retouches | arrondir, chanfreiner, évider, combiner, couper, déplacer, mettre à l'échelle, retoucher une face |
+| Maillage | réparer, simplifier, convertir en volume |
+| Historique | annuler, rétablir, modifier une étape ou un paramètre après coup |
+| Vérification | captures de la vue 3D, coupes, liste des faces et des arêtes, état et erreurs du projet |
+
+Garde-fous : une étape dont le calcul échoue est annulée ; rien n'est exécuté pendant qu'une esquisse ou une commande est ouverte ; un fichier existant n'est remplacé que sur demande.
+
+## Installer l'agent
+
+1. Lancez l'installateur de Forma Studio (.exe). Après le choix de la langue, il propose **d'installer l'agent IA**.
+2. Choisissez le répertoire de travail (par défaut `Documents\Forma Studio Agent`, environ 100 Mo). L'installateur y copie le serveur MCP, un Node.js portable, l'agent « forma3d-modeler » avec ses compétences, le manuel et un dossier `Projets`.
+3. Pour **Claude Code** : ouvrez un terminal dans ce répertoire et lancez `claude`. Forma Studio démarre tout seul avec son serveur ; s'il est fermé, le serveur le relance.
+4. Pour **Claude Desktop** ou un autre client MCP : fusionnez le fichier `claude_desktop_config.json` fourni (serveur en stdio : `node.exe` du dossier, argument `forma-mcp.mjs`, variables `FORMA_EXE` et `FORMA_WORKDIR`).
+
+> **Sécurité** · Activer l'agent ouvre un port de débogage local (127.0.0.1:9333) que les programmes de cet ordinateur peuvent utiliser. Pour le désactiver, supprimez le fichier `agent.txt` du dossier d'installation de Forma Studio. La désinstallation retire l'agent et conserve `Projets`.
+
+## Bien écrire un prompt
+
+- **Donnez les dimensions en mm** et l'usage de la pièce (fixation, emboîtement, impression FDM…).
+- **Demandez des paramètres** pour les cotes qui peuvent changer : « avec des paramètres nommés ».
+- **Nommez les corps** : cela facilite les consignes suivantes (« perce l'équerre… »).
+- **Procédez par étapes** : une pièce simple d'abord, puis des retouches (« arrondis… », « ajoute… »).
+- **Demandez une vérification** : « vérifie avec une capture et une coupe », « donne les encombrements ».
+- Les faces et arêtes se désignent par numéros qui **changent quand la géométrie change** : l'agent les relit avant chaque retouche ; vous pouvez aussi les décrire (« la face du dessus », « l'arête du coin intérieur »).
+
+## Exemples de prompts
+
+### 1. Une équerre de fixation, avec perçages et congé
+
+> Crée un nouveau projet. Modélise une équerre de fixation en L : semelle de 60 mm, hauteur 50 mm, épaisseur 5 mm, largeur 40 mm, avec un paramètre `Largeur` et un paramètre `Epaisseur`. Perce deux trous lamés de 5 mm (lamage 9 mm, profondeur 2 mm) dans la semelle, à 10 mm des bords, et deux trous de 5 mm dans la patte verticale. Arrondis le coin intérieur avec un rayon de 4 mm. Termine par une capture isométrique.
+
+![Équerre de fixation construite par l'agent](images/agent/equerre.jpg)
+
+*Résultat : six étapes ordinaires de l'historique (paramètres, esquisse du profil en L, extrusion liée à `Largeur`, deux perçages, congé).*
+
+### 2. Modifier une cote après coup
+
+> Passe `Largeur` à 70 mm et montre-moi le résultat.
+
+![Même équerre après changement du paramètre Largeur](images/agent/equerre-parametre.jpg)
+
+*L'extrusion, liée au paramètre par `=Largeur`, se recalcule ; une étape « Paramètres du projet » s'ajoute à l'historique. Les perçages restent aux coordonnées données au départ : pour qu'ils suivent aussi, demandez-les « liés au paramètre ».*
+
+### 3. Un vase par révolution
+
+> Dessine sur le plan XY le demi-profil d'un vase de 120 mm de haut : fond de 4 mm, ventre de 84 mm de diamètre vers 55 mm de hauteur, col évasé de 22 mm de rayon intérieur, paroi d'environ 4 mm. Fais-le tourner autour de l'axe Y et nomme le corps « Vase ».
+
+![Vase obtenu par révolution d'un profil](images/agent/vase.jpg)
+
+*Le profil fermé (paroi comprise) est une seule région : une révolution complète donne directement un corps creux, sans évidage.*
+
+### 4. Autres demandes courantes
+
+Ces prompts s'appuient sur les mêmes outils ; ils ne sont pas illustrés ici.
+
+| Besoin | Prompt |
+| --- | --- |
+| Boîte avec couvercle | « Crée une boîte de 80 × 50 × 30 mm, évidée à 2 mm, ouverte sur le dessus, puis un couvercle qui s'emboîte avec 0,3 mm de jeu. » |
+| Trous répétés | « Perce un trou de 4 mm au coin de la plaque et répète-le en grille 3 × 2 avec un pas de 20 mm. » |
+| Texte gravé | « Écris “FORMA” en relief de 1 mm sur la face du dessus de la plaque (marquage). » |
+| Pièce filetée | « Perce un taraudage M6 de 12 mm de profondeur dans la face du dessus, filet modélisé. » |
+| Contrôle | « Fais une coupe de la pièce par le plan YZ et donne-moi l'épaisseur de paroi minimale visible. » |
+| Réparation | « Importe `piece.stl`, répare le maillage, simplifie-le à 50 000 triangles et convertis-le en volume si possible. » |
+| Impression | « Exporte en STL précision fine et en STEP dans le dossier Projets. » |
+| Correction | « La dernière étape est en erreur : explique pourquoi et propose une correction. » |
+
+## Si le résultat n'est pas celui attendu
+
+- Demandez à l'agent **d'annuler la dernière étape** (`forma_history`), ou annulez vous-même avec `Ctrl`+`Z` : c'est la même pile.
+- Un trou ou un congé au mauvais endroit vient souvent d'une **face ou d'une arête mal désignée** : précisez-la (« face du dessus », « arête au point X, Y, Z »).
+- Double-cliquez sur une étape de l'historique pour **la modifier à la main** : l'agent n'a aucun droit particulier.
+- Un serveur MCP déjà lancé garde son ancien schéma d'outils jusqu'au redémarrage de Claude Code.
+
+Voir aussi : [Manuel utilisateur](Manuel-utilisateur-FR).

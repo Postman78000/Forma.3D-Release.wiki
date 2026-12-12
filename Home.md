@@ -1,6 +1,6 @@
 # Forma Studio
 
-Documentation de la version 2.0.3 · Documentation for version 2.0.3
+Documentation de la version 2.0.4 · Documentation for version 2.0.4
 
 | | |
 | --- | --- |

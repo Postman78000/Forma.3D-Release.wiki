@@ -1,8 +1,8 @@
 # Forma.3D · User manual
 
-*Parametric 3D modeler for 3D printing · version 2.0.3*
+*Parametric 3D modeler for 3D printing · version 2.0.4*
 
-## What's new in version 2.0.3
+## What's new in version 2.0.4
 
 - Enhancement: **AI agent for other clients**: the installer also sets up the “forma3d-modeler” agent and the MCP server for GitHub Copilot (VS Code), OpenAI Codex, Gemini CLI, Mistral Vibe and Grok Build, in addition to Claude Code and Claude Desktop.
 

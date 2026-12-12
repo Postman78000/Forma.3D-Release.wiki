@@ -1,8 +1,8 @@
 # Forma.3D · User manual
 
-*Parametric 3D modeller for 3D printing · version 2.0.5*
+*Parametric 3D modeller for 3D printing · version 2.0.6*
 
-## What's new in version 2.0.5
+## What's new in version 2.0.6
 
 - Enhancement: **AI agent and symmetric parts**: the “forma3d-modeler” agent models a single half of a symmetric part, copies it with Mirror copy and joins the two bodies, instead of drawing the other half again.
 

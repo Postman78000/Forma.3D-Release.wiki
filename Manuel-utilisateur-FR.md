@@ -1,8 +1,8 @@
 # Forma.3D · Manuel d'utilisation
 
-*Modeleur 3D paramétrique pour l'impression 3D · version 2.0.5*
+*Modeleur 3D paramétrique pour l'impression 3D · version 2.0.6*
 
-## Nouveautés de la version 2.0.5
+## Nouveautés de la version 2.0.6
 
 - Évolution : **Agent IA et pièces symétriques** : l’agent « forma3d-modeler » modélise une seule moitié d’une pièce symétrique, la copie avec la copie en miroir puis réunit les deux corps, au lieu de redessiner l’autre moitié.
 
